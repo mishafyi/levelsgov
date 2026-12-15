@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
@@ -62,6 +63,7 @@ export default function RootLayout({
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <Script src="https://analytics.myclaudeapp.com/script.js" data-website-id="1d43e72b-cb87-4eb9-bb27-a57432c6b40d" strategy="afterInteractive" />
       </body>
     </html>
   );
