@@ -64,6 +64,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <Script src="https://analytics.myclaudeapp.com/script.js" data-website-id="1d43e72b-cb87-4eb9-bb27-a57432c6b40d" strategy="afterInteractive" />
+        <Script src="https://myclaudeapp.com/consent/consent.js" data-ga="G-SSLGF223V9" strategy="afterInteractive" />
       </body>
     </html>
   );
