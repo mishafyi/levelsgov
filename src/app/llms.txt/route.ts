@@ -19,6 +19,7 @@ export async function GET(): Promise<Response> {
     "",
     `- [AI exposure of federal occupations](${SITE}/ai-exposure.md): every occupation's AI score, the share of its tasks people already use Claude for (Anthropic Economic Index), and robot exposure`,
     ...PROFILE_KINDS.map((k) => `- [${INDEX_COPY[k].title}](${SITE}/${k}.md): ${INDEX_COPY[k].description}`),
+    `- [2026 GS pay by grade, step and locality](${SITE}/pay.md): every grade's official pay in all 58 locality areas, beside what people at that grade are actually paid; GS-1 to GS-15 at ${SITE}/pay/gs-1.md to ${SITE}/pay/gs-15.md`,
     "",
     ...PROFILE_KINDS.flatMap((k, i) => [
       `## ${k === "jobs" ? "Jobs" : k === "agencies" ? "Agencies" : "States"}`,

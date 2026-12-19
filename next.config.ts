@@ -6,6 +6,8 @@ const MARKDOWN_REWRITES = [
   { source: "/:kind(jobs|agencies|states)/:slug([^/.]+)\\.md", destination: "/api/md/:kind/:slug" },
   { source: "/:kind(jobs|agencies|states)\\.md", destination: "/api/md/:kind" },
   { source: "/ai-exposure\\.md", destination: "/api/md/ai-exposure" },
+  { source: "/pay\\.md", destination: "/api/md/pay" },
+  { source: "/pay/:grade(gs-\\d{1,2})\\.md", destination: "/api/md/pay/:grade" },
 ];
 const ACCEPTS_MARKDOWN = { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" };
 

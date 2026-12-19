@@ -207,3 +207,48 @@ export async function profileFor(kind: ProfileKind, slug: string): Promise<Profi
   const code = await codeForSlug(kind, slug);
   return code ? getProfile(kind, code) : null;
 }
+
+export interface GradeProfile {
+  grade: string;
+  employees: number;
+  medianPay: number | null;
+  p25Pay: number | null;
+  p75Pay: number | null;
+  topJobs: Breakdown[];
+  topAgencies: Breakdown[];
+  topStates: Breakdown[];
+}
+
+/** What GS employees at one grade (two digits, "01" to "15") are actually paid, and where they work. */
+export const getGradeProfile = unstable_cache(
+  async (grade: string): Promise<GradeProfile | null> => {
+    const gs = "AND pay_plan_code = 'GS'";
+    const summary = await query<{ employees: string | null; p25: string | null; median: string | null; p75: string | null }>(
+      `SELECT SUM(employee_count) AS employees,
+              percentile_cont(0.25) WITHIN GROUP (ORDER BY annualized_adjusted_basic_pay) AS p25,
+              percentile_cont(0.5) WITHIN GROUP (ORDER BY annualized_adjusted_basic_pay) AS median,
+              percentile_cont(0.75) WITHIN GROUP (ORDER BY annualized_adjusted_basic_pay) AS p75
+         FROM employment WHERE grade = $1 ${gs}`,
+      [grade]
+    );
+    const s = summary[0];
+    if (!s?.employees) return null;
+    const [topJobs, topAgencies, topStates] = await Promise.all([
+      breakdown("grade", grade, "occupational_series_code", "occupational_series", gs, "employees DESC", 10),
+      breakdown("grade", grade, "agency_code", "agency", gs, "employees DESC", 10),
+      breakdown("grade", grade, "duty_station_state_abbreviation", "duty_station_state", gs, "employees DESC", 10),
+    ]);
+    return {
+      grade,
+      employees: Number(s.employees),
+      medianPay: toNumber(s.median),
+      p25Pay: toNumber(s.p25),
+      p75Pay: toNumber(s.p75),
+      topJobs,
+      topAgencies,
+      topStates,
+    };
+  },
+  ["grade-profile"],
+  { revalidate: 86400, tags: ["profiles"] }
+);

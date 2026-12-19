@@ -2,7 +2,9 @@
 // AI search: the same facts as the page, as text and tables, with links to the other pages' Markdown.
 import { markdownTable } from "markdown-table";
 import { formatNumber, formatPay, titleCase } from "@/lib/format";
-import { profileSlug, type Breakdown, type Profile, type ProfileKind, type ProfileListItem } from "@/lib/profiles";
+import { profileSlug, type Breakdown, type GradeProfile, type Profile, type ProfileKind, type ProfileListItem } from "@/lib/profiles";
+import { gradeFaq, gradeHeading, gradeSummary, locality } from "@/lib/grade-text";
+import { GRADES, GS, localitiesByPay } from "@/lib/gs-pay";
 import { aiExposureText, anthropic, profileFaq, profileHeading, profileSummary, scores } from "@/lib/profile-text";
 
 export const SITE = "https://levelsgov.com";
@@ -146,6 +148,79 @@ export function aiExposureMarkdown(jobs: ProfileListItem[], asOf: string): strin
     ),
     "",
     "Sources: OPM Federal Workforce Data; Anthropic Economic Index (https://huggingface.co/datasets/Anthropic/EconomicIndex, CC BY), built on O*NET (U.S. Department of Labor, CC BY 4.0); EEOC Federal Sector Occupation Cross-Classification Table.",
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function payIndexMarkdown(): string {
+  const rest = locality("RUS");
+  const dc = locality("DCB");
+  return [
+    `# ${GS.year} GS pay: every grade`,
+    "",
+    `General Schedule pay for ${GS.year}: the base table plus locality pay in ${GS.localities.length} areas, from OPM's salary tables (${GS.source}). The calculator is at ${SITE}/pay.`,
+    "",
+    markdownTable(
+      [
+        ["Grade", "Rest of U.S.", "Washington, DC"],
+        ...GRADES.map((g) => [
+          `[GS-${g}](${SITE}/pay/gs-${g}.md)`,
+          `${formatPay(rest.rates[g][0])} to ${formatPay(rest.rates[g][9])}`,
+          `${formatPay(dc.rates[g][0])} to ${formatPay(dc.rates[g][9])}`,
+        ]),
+      ],
+      { align: ["l", "r", "r"] }
+    ),
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function gradeMarkdown(grade: string, actual: GradeProfile | null, asOf: string): string {
+  const faq = gradeFaq(grade, actual, asOf);
+  return [
+    `# ${gradeHeading(grade)}`,
+    "",
+    gradeSummary(grade, actual, asOf),
+    "",
+    "## Pay by step",
+    "",
+    markdownTable(
+      [
+        ["Step", "Base", "Rest of U.S.", "Washington, DC", "San Francisco"],
+        ...GS.base[grade].map((b, i) => [
+          `Step ${i + 1}`,
+          formatPay(b),
+          formatPay(locality("RUS").rates[grade][i]),
+          formatPay(locality("DCB").rates[grade][i]),
+          formatPay(locality("SF").rates[grade][i]),
+        ]),
+      ],
+      { align: ["l", "r", "r", "r", "r"] }
+    ),
+    "",
+    ...section("Largest occupations at this grade", actual ? breakdownTable("jobs", actual.topJobs, "Occupation") : []),
+    ...section("Agencies with the most", actual ? breakdownTable("agencies", actual.topAgencies, "Agency") : []),
+    ...section("States with the most", actual ? breakdownTable("states", actual.topStates, "State") : []),
+    `## GS-${grade} pay in every locality`,
+    "",
+    markdownTable(
+      [
+        ["Locality pay area", "Locality pay", "Step 1", "Step 10"],
+        ...localitiesByPay(grade)
+          .reverse()
+          .map((l) => [l.name, `${l.localityPct}%`, formatPay(l.rates[grade][0]), formatPay(l.rates[grade][9])]),
+      ],
+      { align: ["l", "r", "r", "r"] }
+    ),
+    "",
+    ...section("Questions", faq.flatMap((x) => [`**${x.q}** ${x.a}`, ""])),
+    `Sources: OPM's ${GS.year} General Schedule salary tables (${GS.source}); actual pay and headcount from OPM Federal Workforce Data, ${asOf}. Page: ${SITE}/pay/gs-${grade}`,
     "",
     "---",
     FOOTER,
