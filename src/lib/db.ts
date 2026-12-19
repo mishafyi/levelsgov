@@ -9,7 +9,9 @@ const pool =
       process.env.DATABASE_URL ?? "postgresql://localhost:5433/fedwork",
     max: 20,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    // Aggregates over 2M rows hold a client for seconds: under parallel load (a build's workers, a cold cache)
+    // a 2 s wait for a free client failed pages and builds.
+    connectionTimeoutMillis: 30000,
   });
 
 globalForPg.pgPool = pool;
