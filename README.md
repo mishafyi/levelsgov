@@ -5,7 +5,7 @@
 **[levelsgov.com](https://levelsgov.com)**
 
 [![Live site](https://img.shields.io/badge/live-levelsgov.com-0b5cff?style=flat-square)](https://levelsgov.com)
-[![Data: OPM FedScope](https://img.shields.io/badge/data-OPM_FedScope-1f2937?style=flat-square)](https://www.opm.gov/data/)
+[![Data: OPM Federal Workforce Data](https://img.shields.io/badge/data-OPM_Federal_Workforce_Data-1f2937?style=flat-square)](https://data.opm.gov)
 [![Anthropic Economic Index](https://img.shields.io/badge/AI_data-Anthropic_Economic_Index-d97757?style=flat-square)](https://www.anthropic.com/economic-index)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
@@ -25,7 +25,7 @@
 
 ## What is this?
 
-LevelsGov makes OPM FedScope data accessible and understandable. Instead of downloading bulk CSV files from OPM, you get an interactive dashboard with search, filters, and visualizations covering **2M+ federal employee records** across every agency, occupation, and state.
+LevelsGov makes OPM's Federal Workforce Data accessible and understandable. Instead of downloading bulk CSV files from OPM, you get an interactive dashboard with search, filters, and visualizations covering **2M+ federal employee records** across every agency, occupation, and state.
 
 Think of it as [levels.fyi](https://levels.fyi) but for the federal government.
 
@@ -132,7 +132,7 @@ Open [http://localhost:3000](http://localhost:3000). A `Dockerfile` is included 
 
 ## Data Source
 
-All workforce data comes from the [OPM FedScope](https://www.opm.gov/data/datasets/#checks=employment-full) public dataset. AI exposure scores are generated using a custom methodology documented in the repository.
+All workforce data comes from [OPM's Federal Workforce Data](https://data.opm.gov), loaded monthly through its API. AI exposure scores are generated using a custom methodology documented in the repository.
 
 ## License
 

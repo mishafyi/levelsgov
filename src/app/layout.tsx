@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     siteName: "LevelsGov",
     title: "LevelsGov — Federal Workforce Pay & Data",
     description:
-      "Transparent, searchable federal workforce compensation data powered by OPM FedScope.",
+      "Transparent, searchable federal workforce compensation data powered by OPM's Federal Workforce Data.",
   },
   twitter: {
     card: "summary_large_image",
     title: "LevelsGov — Federal Workforce Pay & Data",
     description:
-      "Transparent, searchable federal workforce compensation data powered by OPM FedScope.",
+      "Transparent, searchable federal workforce compensation data powered by OPM's Federal Workforce Data.",
   },
   alternates: {
     canonical: "/",

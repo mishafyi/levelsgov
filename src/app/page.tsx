@@ -26,7 +26,7 @@ import { getProfileList } from "@/lib/profiles";
 import { JobSearch } from "@/components/job-search";
 import { HorizontalBarChart, VerticalBarChart, NetChangeBarChart, TreemapChart, AreaLineChart, RadarPayChart, ScatterPayChart, DonutChart } from "@/components/home-charts";
 import { USPayMapLazy, USStateImpactMapLazy } from "@/components/us-pay-map-lazy";
-import { AnimatedNumber } from "@/components/animated-number";
+import { NumberTicker } from "@/components/ui/number-ticker";
 import { formatNumber, formatPay, formatSnapshotDate, titleCase } from "@/lib/format";
 
 
@@ -294,7 +294,7 @@ export default async function HomePage() {
         </h1>
         <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground sm:mt-3 sm:text-lg">
           Federal workforce compensation data, transparent and searchable.
-          Powered by OPM FedScope ({snapshotLabel}).
+          Powered by OPM&apos;s Federal Workforce Data ({snapshotLabel}).
         </p>
         <JobSearch options={jobOptions} />
       </div>
@@ -302,11 +302,11 @@ export default async function HomePage() {
       {/* Key Stats */}
       <div className="mb-6 grid grid-cols-2 gap-2 sm:mb-10 sm:gap-3 lg:grid-cols-5">
         {([
-          { icon: Users, label: "Total Employees", value: <AnimatedNumber value={stats.total_employment} />, iconClass: "text-primary", bgClass: "bg-primary/10" },
-          { icon: DollarSign, label: "Median Pay", value: <AnimatedNumber value={stats.median_pay} prefix="$" />, iconClass: "text-emerald-700", bgClass: "bg-emerald-500/10" },
-          { icon: Building2, label: "Agencies", value: <AnimatedNumber value={stats.agencies_count} />, iconClass: "text-blue-600", bgClass: "bg-blue-500/10" },
-          { icon: UserPlus, label: "New Hires", value: <AnimatedNumber value={stats.total_accessions} />, iconClass: "text-green-600", bgClass: "bg-green-500/10" },
-          { icon: TrendingDown, label: "Net Change", value: <AnimatedNumber value={netChange} prefix={netChange >= 0 ? "+" : ""} />, iconClass: "text-red-600", bgClass: "bg-red-500/10", valueClass: netChange >= 0 ? "text-green-600" : "text-red-600" },
+          { icon: Users, label: "Total Employees", value: <NumberTicker value={stats.total_employment} />, iconClass: "text-primary", bgClass: "bg-primary/10" },
+          { icon: DollarSign, label: "Median Pay", value: <>$<NumberTicker value={stats.median_pay} /></>, iconClass: "text-emerald-700", bgClass: "bg-emerald-500/10" },
+          { icon: Building2, label: "Agencies", value: <NumberTicker value={stats.agencies_count} />, iconClass: "text-blue-600", bgClass: "bg-blue-500/10" },
+          { icon: UserPlus, label: "New Hires", value: <NumberTicker value={stats.total_accessions} />, iconClass: "text-green-600", bgClass: "bg-green-500/10" },
+          { icon: TrendingDown, label: "Net Change", value: <>{netChange >= 0 ? "+" : ""}<NumberTicker value={netChange} /></>, iconClass: "text-red-600", bgClass: "bg-red-500/10", valueClass: netChange >= 0 ? "text-green-600" : "text-red-600" },
         ] as { icon: React.ComponentType<{ className?: string }>; label: string; value: React.ReactNode; iconClass: string; bgClass: string; valueClass?: string }[]).map((stat, i) => (
           <Card key={stat.label} className={`py-3 sm:py-4 ${i === 4 ? "col-span-2 lg:col-span-1" : ""}`}>
             <CardContent className="pb-0">
@@ -783,7 +783,7 @@ export default async function HomePage() {
 
       <div className="mt-10 text-center">
         <p className="text-xs text-muted-foreground">
-          Source: U.S. Office of Personnel Management &middot; FedScope Data
+          Source: U.S. Office of Personnel Management &middot; Federal Workforce Data
         </p>
       </div>
     </div>

@@ -6,12 +6,12 @@ export function Footer() {
           <p>
             Data source:{" "}
             <a
-              href="https://www.opm.gov/data/datasets/"
+              href="https://data.opm.gov"
               className="underline hover:text-foreground"
               target="_blank"
               rel="noopener noreferrer"
             >
-              U.S. Office of Personnel Management — FedScope
+              U.S. Office of Personnel Management — Federal Workforce Data
             </a>
           </p>
           <p>

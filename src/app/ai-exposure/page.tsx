@@ -192,7 +192,7 @@ export default async function AIExposurePage() {
         <h2 className="text-base font-semibold text-foreground">Sources</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
-            Headcount and pay: <a className="underline" href="https://www.opm.gov/data/">OPM FedScope</a>.
+            Headcount and pay: <a className="underline" href="https://data.opm.gov">OPM Federal Workforce Data</a>.
           </li>
           <li>
             AI score: Claude Opus rated each occupation series in March 2026 against a rubric of digital work, routine

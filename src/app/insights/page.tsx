@@ -30,7 +30,7 @@ export default async function InsightsPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
           Data-driven reporting on federal pay, hiring, attrition, and STEM
-          trends — powered by OPM FedScope.
+          trends — powered by OPM&apos;s Federal Workforce Data.
         </p>
       </div>
 
