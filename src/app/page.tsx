@@ -304,7 +304,7 @@ export default async function HomePage() {
       <div className="mb-6 grid grid-cols-2 gap-2 sm:mb-10 sm:gap-3 lg:grid-cols-5">
         {([
           { icon: Users, label: "Total Employees", value: <AnimatedNumber value={stats.total_employment} />, iconClass: "text-primary", bgClass: "bg-primary/10" },
-          { icon: DollarSign, label: "Median Pay", value: <AnimatedNumber value={stats.median_pay} prefix="$" />, iconClass: "text-emerald-600", bgClass: "bg-emerald-500/10" },
+          { icon: DollarSign, label: "Median Pay", value: <AnimatedNumber value={stats.median_pay} prefix="$" />, iconClass: "text-emerald-700", bgClass: "bg-emerald-500/10" },
           { icon: Building2, label: "Agencies", value: <AnimatedNumber value={stats.agencies_count} />, iconClass: "text-blue-600", bgClass: "bg-blue-500/10" },
           { icon: UserPlus, label: "New Hires", value: <AnimatedNumber value={stats.total_accessions} />, iconClass: "text-green-600", bgClass: "bg-green-500/10" },
           { icon: TrendingDown, label: "Net Change", value: <AnimatedNumber value={netChange} prefix={netChange >= 0 ? "+" : ""} />, iconClass: "text-red-600", bgClass: "bg-red-500/10", valueClass: netChange >= 0 ? "text-green-600" : "text-red-600" },
@@ -393,7 +393,7 @@ export default async function HomePage() {
             <CardFooter>
               <p className="mx-auto text-sm text-muted-foreground">
                 30+ year veterans earn{" "}
-                <span className="font-semibold text-emerald-600">
+                <span className="font-semibold text-emerald-700">
                   {Math.round(
                     ((insights.payByTenure[insights.payByTenure.length - 1].avgPay -
                       insights.payByTenure[0].avgPay) /
@@ -465,7 +465,7 @@ export default async function HomePage() {
             <CardFooter>
               <p className="mx-auto text-sm text-muted-foreground">
                 Health &amp; STEM roles earn{" "}
-                <span className="font-semibold text-emerald-600">
+                <span className="font-semibold text-emerald-700">
                   {Math.round(
                     ((insights.stemPay[0].avgPay -
                       insights.stemPay[insights.stemPay.length - 1].avgPay) /
@@ -503,7 +503,7 @@ export default async function HomePage() {
             <CardFooter>
               <p className="mx-auto text-sm text-muted-foreground">
                 Supervisors earn{" "}
-                <span className="font-semibold text-emerald-600">
+                <span className="font-semibold text-emerald-700">
                   {Math.round(
                     ((insights.supervisorPay[0].avgPay -
                       insights.supervisorPay[1].avgPay) /
@@ -637,7 +637,7 @@ export default async function HomePage() {
                 ~{Math.round(((stemDrainData.find((s) => s.category === "Mathematics")?.replacementPct ?? 0) + (stemDrainData.find((s) => s.category === "Technology")?.replacementPct ?? 0)) / 2)}%
               </span>
               {" "}— while Health is at{" "}
-              <span className="font-semibold text-emerald-600">
+              <span className="font-semibold text-emerald-700">
                 {stemDrainData.find((s) => s.category === "Health")?.replacementPct ?? 0}%
               </span>
             </p>

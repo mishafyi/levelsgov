@@ -1,0 +1,4272 @@
+{
+ "0006": {
+  "soc": "33-1010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0158,
+  "robot": 0.0232
+ },
+ "0007": {
+  "soc": "33-3010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0258,
+  "robot": 0.2898
+ },
+ "0011": {
+  "soc": "41-3000",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.392,
+  "robot": 0.0123
+ },
+ "0017": {
+  "soc": "19-5010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3987
+ },
+ "0018": {
+  "soc": "19-5010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3987
+ },
+ "0019": {
+  "soc": "19-5010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3987
+ },
+ "0020": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0021": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0023": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "0025": {
+  "soc": "33-90YY",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0071,
+  "robot": 0.3708
+ },
+ "0028": {
+  "soc": "19-2040",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0575,
+  "robot": 0.1035
+ },
+ "0029": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0030": {
+  "soc": "27-2020",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0,
+  "robot": 0.019
+ },
+ "0050": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "0060": {
+  "soc": "21-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1674,
+  "robot": 0.0
+ },
+ "0062": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "0072": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0080": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0081": {
+  "soc": "33-2000",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0,
+  "robot": 0.2361
+ },
+ "0082": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "0083": {
+  "soc": "33-3050",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0617,
+  "robot": 0.4425
+ },
+ "0084": {
+  "soc": "47-4041",
+  "socTitle": "Hazardous Materials Removal Workers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.7195
+ },
+ "0085": {
+  "soc": "33-90XX",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0071,
+  "robot": 0.3708
+ },
+ "0086": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0089": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0090": {
+  "soc": "39-XXXX",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "0095": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0099": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0101": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0102": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0105": {
+  "soc": "13-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0409,
+  "robot": 0.05
+ },
+ "0106": {
+  "soc": "13-1111",
+  "socTitle": "Management Analysts",
+  "socCount": 1,
+  "observed": 0.2435,
+  "robot": 0.0
+ },
+ "0107": {
+  "soc": "13-1111",
+  "socTitle": "Management Analysts",
+  "socCount": 1,
+  "observed": 0.2435,
+  "robot": 0.0
+ },
+ "0110": {
+  "soc": "19-3011",
+  "socTitle": "Economists",
+  "socCount": 1,
+  "observed": 0.2418,
+  "robot": 0.0
+ },
+ "0119": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0130": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0131": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0132": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0134": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0135": {
+  "soc": "13-1161",
+  "socTitle": "Market Research Analysts and Marketing Specialists",
+  "socCount": 1,
+  "observed": 0.6483,
+  "robot": 0.0
+ },
+ "0136": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0140": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0142": {
+  "soc": "13-1151",
+  "socTitle": "Training and Development Specialists",
+  "socCount": 1,
+  "observed": 0.2793,
+  "robot": 0.0
+ },
+ "0150": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0160": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0170": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0180": {
+  "soc": "19-3030",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.0951,
+  "robot": 0.0
+ },
+ "0181": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0184": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0185": {
+  "soc": "21-10XX",
+  "socTitle": null,
+  "socCount": 10,
+  "observed": 0.0459,
+  "robot": 0.0236
+ },
+ "0186": {
+  "soc": "21-10XX",
+  "socTitle": null,
+  "socCount": 10,
+  "observed": 0.0459,
+  "robot": 0.0236
+ },
+ "0187": {
+  "soc": "21-10XX",
+  "socTitle": null,
+  "socCount": 10,
+  "observed": 0.0459,
+  "robot": 0.0236
+ },
+ "0188": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "0189": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "0190": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0193": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0199": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "0201": {
+  "soc": "11-3121",
+  "socTitle": "Human Resources Managers",
+  "socCount": 1,
+  "observed": 0.042,
+  "robot": 0.0
+ },
+ "0203": {
+  "soc": "43-4XXX",
+  "socTitle": null,
+  "socCount": 16,
+  "observed": 0.235,
+  "robot": 0.1885
+ },
+ "0241": {
+  "soc": "23-1000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.2511,
+  "robot": 0.0022
+ },
+ "0243": {
+  "soc": "13-1151",
+  "socTitle": "Training and Development Specialists",
+  "socCount": 1,
+  "observed": 0.2793,
+  "robot": 0.0
+ },
+ "0244": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "0260": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "0299": {
+  "soc": "13-1070",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.1551,
+  "robot": 0.1515
+ },
+ "0301": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0302": {
+  "soc": "43-5XXX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0563,
+  "robot": 0.7481
+ },
+ "0303": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0304": {
+  "soc": "43-4XXX",
+  "socTitle": null,
+  "socCount": 16,
+  "observed": 0.235,
+  "robot": 0.1885
+ },
+ "0305": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0306": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0308": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0309": {
+  "soc": "43-4XXX",
+  "socTitle": null,
+  "socCount": 16,
+  "observed": 0.235,
+  "robot": 0.1885
+ },
+ "0313": {
+  "soc": "43-1011",
+  "socTitle": "First-Line Supervisors of Office and Administrative Support Workers",
+  "socCount": 1,
+  "observed": 0.1856,
+  "robot": 0.0
+ },
+ "0318": {
+  "soc": "43-6010",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.2992,
+  "robot": 0.1394
+ },
+ "0319": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0322": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0326": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0332": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0335": {
+  "soc": "15-12XX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.4693,
+  "robot": 0.0263
+ },
+ "0340": {
+  "soc": "11-91XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0812,
+  "robot": 0.0345
+ },
+ "0341": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0342": {
+  "soc": "11-3010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0753,
+  "robot": 0.0
+ },
+ "0343": {
+  "soc": "13-1111",
+  "socTitle": "Management Analysts",
+  "socCount": 1,
+  "observed": 0.2435,
+  "robot": 0.0
+ },
+ "0344": {
+  "soc": "43-4XXX",
+  "socTitle": null,
+  "socCount": 16,
+  "observed": 0.235,
+  "robot": 0.1885
+ },
+ "0346": {
+  "soc": "13-1081",
+  "socTitle": "Logisticians",
+  "socCount": 1,
+  "observed": 0.1571,
+  "robot": 0.0
+ },
+ "0347": {
+  "soc": "13-1111",
+  "socTitle": "Management Analysts",
+  "socCount": 1,
+  "observed": 0.2435,
+  "robot": 0.0
+ },
+ "0350": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0356": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0360": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "0361": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0382": {
+  "soc": "43-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1931,
+  "robot": 0.0834
+ },
+ "0390": {
+  "soc": "43-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1931,
+  "robot": 0.0834
+ },
+ "0391": {
+  "soc": "27-40XX",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.1034,
+  "robot": 0.2368
+ },
+ "0392": {
+  "soc": "43-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1931,
+  "robot": 0.0834
+ },
+ "0394": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0399": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0401": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0403": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0404": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0405": {
+  "soc": "19-10XX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0654,
+  "robot": 0.2901
+ },
+ "0408": {
+  "soc": "19-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3079
+ },
+ "0410": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0413": {
+  "soc": "19-10XX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0654,
+  "robot": 0.2901
+ },
+ "0414": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0415": {
+  "soc": "19-10XX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0654,
+  "robot": 0.2901
+ },
+ "0421": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0430": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0434": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "0435": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "0437": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "0440": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0454": {
+  "soc": "19-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3079
+ },
+ "0455": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0457": {
+  "soc": "19-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3079
+ },
+ "0458": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0459": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "0460": {
+  "soc": "19-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3079
+ },
+ "0462": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "0470": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "0471": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "0480": {
+  "soc": "19-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3079
+ },
+ "0482": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0485": {
+  "soc": "19-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.3079
+ },
+ "0486": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0487": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "0499": {
+  "soc": "19-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.149,
+  "robot": 0.4225
+ },
+ "0501": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "0503": {
+  "soc": "43-3031",
+  "socTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+  "socCount": 1,
+  "observed": 0.3104,
+  "robot": 0.0685
+ },
+ "0505": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "0510": {
+  "soc": "13-2011",
+  "socTitle": "Accountants and Auditors",
+  "socCount": 1,
+  "observed": 0.4858,
+  "robot": 0.0241
+ },
+ "0511": {
+  "soc": "13-2011",
+  "socTitle": "Accountants and Auditors",
+  "socCount": 1,
+  "observed": 0.4858,
+  "robot": 0.0241
+ },
+ "0512": {
+  "soc": "13-2081",
+  "socTitle": "Tax Examiners and Collectors, and Revenue Agents",
+  "socCount": 1,
+  "observed": 0.0275,
+  "robot": 0.0
+ },
+ "0525": {
+  "soc": "43-3031",
+  "socTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+  "socCount": 1,
+  "observed": 0.3104,
+  "robot": 0.0685
+ },
+ "0526": {
+  "soc": "13-2081",
+  "socTitle": "Tax Examiners and Collectors, and Revenue Agents",
+  "socCount": 1,
+  "observed": 0.0275,
+  "robot": 0.0
+ },
+ "0530": {
+  "soc": "41-2010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0423,
+  "robot": 1.1838
+ },
+ "0540": {
+  "soc": "43-3031",
+  "socTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+  "socCount": 1,
+  "observed": 0.3104,
+  "robot": 0.0685
+ },
+ "0544": {
+  "soc": "43-30XX",
+  "socTitle": null,
+  "socCount": 7,
+  "observed": 0.176,
+  "robot": 0.357
+ },
+ "0545": {
+  "soc": "43-30XX",
+  "socTitle": null,
+  "socCount": 7,
+  "observed": 0.176,
+  "robot": 0.357
+ },
+ "0560": {
+  "soc": "13-2031",
+  "socTitle": "Budget Analysts",
+  "socCount": 1,
+  "observed": 0.0672,
+  "robot": 0.0
+ },
+ "0561": {
+  "soc": "43-3031",
+  "socTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+  "socCount": 1,
+  "observed": 0.3104,
+  "robot": 0.0685
+ },
+ "0570": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "0580": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "0592": {
+  "soc": "13-2081",
+  "socTitle": "Tax Examiners and Collectors, and Revenue Agents",
+  "socCount": 1,
+  "observed": 0.0275,
+  "robot": 0.0
+ },
+ "0599": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "0601": {
+  "soc": "29-1290",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0074,
+  "robot": 0.212
+ },
+ "0602": {
+  "soc": "29-12XX",
+  "socTitle": null,
+  "socCount": 17,
+  "observed": 0.0452,
+  "robot": 0.0492
+ },
+ "0603": {
+  "soc": "29-1071",
+  "socTitle": "Physician Assistants",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.3371
+ },
+ "0610": {
+  "soc": "29-1141",
+  "socTitle": "Registered Nurses",
+  "socCount": 1,
+  "observed": 0.0595,
+  "robot": 0.0107
+ },
+ "0620": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0622": {
+  "soc": "31-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0804,
+  "robot": 0.4501
+ },
+ "0630": {
+  "soc": "29-1031",
+  "socTitle": "Dietitians and Nutritionists",
+  "socCount": 1,
+  "observed": 0.367,
+  "robot": 0.0779
+ },
+ "0631": {
+  "soc": "29-112X",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0082,
+  "robot": 0.1612
+ },
+ "0633": {
+  "soc": "29-1123",
+  "socTitle": "Physical Therapists",
+  "socCount": 1,
+  "observed": 0.0174,
+  "robot": 0.1067
+ },
+ "0635": {
+  "soc": "29-112X",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0082,
+  "robot": 0.1612
+ },
+ "0636": {
+  "soc": "31-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0804,
+  "robot": 0.4501
+ },
+ "0638": {
+  "soc": "29-112X",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0082,
+  "robot": 0.1612
+ },
+ "0640": {
+  "soc": "31-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0804,
+  "robot": 0.4501
+ },
+ "0642": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0644": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0645": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0646": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0647": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0648": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0649": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0651": {
+  "soc": "29-112X",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0082,
+  "robot": 0.1612
+ },
+ "0660": {
+  "soc": "29-1051",
+  "socTitle": "Pharmacists",
+  "socCount": 1,
+  "observed": 0.0896,
+  "robot": 0.3125
+ },
+ "0661": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0662": {
+  "soc": "29-1041",
+  "socTitle": "Optometrists",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.0
+ },
+ "0665": {
+  "soc": "29-1127",
+  "socTitle": "Speech-Language Pathologists",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.0
+ },
+ "0667": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0668": {
+  "soc": "29-1081",
+  "socTitle": "Podiatrists",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.0
+ },
+ "0669": {
+  "soc": "11-9111",
+  "socTitle": "Medical and Health Services Managers",
+  "socCount": 1,
+  "observed": 0.0967,
+  "robot": 0.0
+ },
+ "0670": {
+  "soc": "11-9111",
+  "socTitle": "Medical and Health Services Managers",
+  "socCount": 1,
+  "observed": 0.0967,
+  "robot": 0.0
+ },
+ "0671": {
+  "soc": "13-1111",
+  "socTitle": "Management Analysts",
+  "socCount": 1,
+  "observed": 0.2435,
+  "robot": 0.0
+ },
+ "0672": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0673": {
+  "soc": "37-1011",
+  "socTitle": "First-Line Supervisors of Housekeeping and Janitorial Workers",
+  "socCount": 1,
+  "observed": 0.0865,
+  "robot": 0.1084
+ },
+ "0675": {
+  "soc": "29-2072",
+  "socTitle": "Medical Records Specialists",
+  "socCount": 1,
+  "observed": 0.6674,
+  "robot": 0.0405
+ },
+ "0679": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "0680": {
+  "soc": "29-1020",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.0077,
+  "robot": 0.0344
+ },
+ "0681": {
+  "soc": "31-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0804,
+  "robot": 0.4501
+ },
+ "0682": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0683": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "0685": {
+  "soc": "21-10XX",
+  "socTitle": null,
+  "socCount": 10,
+  "observed": 0.0459,
+  "robot": 0.0236
+ },
+ "0688": {
+  "soc": "29-9000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0743,
+  "robot": 0.0874
+ },
+ "0690": {
+  "soc": "29-9000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0743,
+  "robot": 0.0874
+ },
+ "0696": {
+  "soc": "29-9000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0743,
+  "robot": 0.0874
+ },
+ "0698": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0699": {
+  "soc": "29-9000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0743,
+  "robot": 0.0874
+ },
+ "0701": {
+  "soc": "29-1131",
+  "socTitle": "Veterinarians",
+  "socCount": 1,
+  "observed": 0.0926,
+  "robot": 0.0
+ },
+ "0704": {
+  "soc": "29-20XX",
+  "socTitle": null,
+  "socCount": 19,
+  "observed": 0.059,
+  "robot": 0.286
+ },
+ "0799": {
+  "soc": "29-1131",
+  "socTitle": "Veterinarians",
+  "socCount": 1,
+  "observed": 0.0926,
+  "robot": 0.0
+ },
+ "0801": {
+  "soc": "17-21YY",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0397,
+  "robot": 0.0732
+ },
+ "0802": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "0803": {
+  "soc": "17-2110",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0184,
+  "robot": 0.0784
+ },
+ "0804": {
+  "soc": "17-2110",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0184,
+  "robot": 0.0784
+ },
+ "0806": {
+  "soc": "17-2131",
+  "socTitle": "Materials Engineers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.0
+ },
+ "0807": {
+  "soc": "17-1000",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.045,
+  "robot": 0.0315
+ },
+ "0808": {
+  "soc": "17-1000",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.045,
+  "robot": 0.0315
+ },
+ "0809": {
+  "soc": "47-4011",
+  "socTitle": "Construction and Building Inspectors",
+  "socCount": 1,
+  "observed": 0.0481,
+  "robot": 0.1215
+ },
+ "0810": {
+  "soc": "17-2051",
+  "socTitle": "Civil Engineers",
+  "socCount": 1,
+  "observed": 0.0081,
+  "robot": 0.0964
+ },
+ "0817": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "0819": {
+  "soc": "17-2081",
+  "socTitle": "Environmental Engineers",
+  "socCount": 1,
+  "observed": 0.0358,
+  "robot": 0.0
+ },
+ "0828": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "0830": {
+  "soc": "17-2141",
+  "socTitle": "Mechanical Engineers",
+  "socCount": 1,
+  "observed": 0.0813,
+  "robot": 0.0823
+ },
+ "0840": {
+  "soc": "17-21YY",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0397,
+  "robot": 0.0732
+ },
+ "0850": {
+  "soc": "17-2070",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0794,
+  "robot": 0.0309
+ },
+ "0854": {
+  "soc": "17-2061",
+  "socTitle": "Computer Hardware Engineers",
+  "socCount": 1,
+  "observed": 0.1453,
+  "robot": 0.2658
+ },
+ "0855": {
+  "soc": "17-2070",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0794,
+  "robot": 0.0309
+ },
+ "0856": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "0858": {
+  "soc": "17-20XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0618,
+  "robot": 0.099
+ },
+ "0861": {
+  "soc": "17-2011",
+  "socTitle": "Aerospace Engineers",
+  "socCount": 1,
+  "observed": 0.0753,
+  "robot": 0.0
+ },
+ "0871": {
+  "soc": "17-2121",
+  "socTitle": "Marine Engineers and Naval Architects",
+  "socCount": 1,
+  "observed": 0.0358,
+  "robot": 0.0
+ },
+ "0873": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "0880": {
+  "soc": "17-21XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0397,
+  "robot": 0.0732
+ },
+ "0881": {
+  "soc": "17-21XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0397,
+  "robot": 0.0732
+ },
+ "0890": {
+  "soc": "17-20XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0618,
+  "robot": 0.099
+ },
+ "0893": {
+  "soc": "17-2041",
+  "socTitle": "Chemical Engineers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.0658
+ },
+ "0895": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "0896": {
+  "soc": "17-2110",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0184,
+  "robot": 0.0784
+ },
+ "0898": {
+  "soc": "17-21YY",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0397,
+  "robot": 0.0732
+ },
+ "0899": {
+  "soc": "17-21YY",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0397,
+  "robot": 0.0732
+ },
+ "0901": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0904": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0905": {
+  "soc": "23-1000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.2511,
+  "robot": 0.0022
+ },
+ "0930": {
+  "soc": "23-1000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.2511,
+  "robot": 0.0022
+ },
+ "0935": {
+  "soc": "23-1000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.2511,
+  "robot": 0.0022
+ },
+ "0950": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0958": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0962": {
+  "soc": "43-4XXX",
+  "socTitle": null,
+  "socCount": 16,
+  "observed": 0.235,
+  "robot": 0.1885
+ },
+ "0963": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0965": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0967": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "0986": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0987": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "0991": {
+  "soc": "13-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0409,
+  "robot": 0.05
+ },
+ "0993": {
+  "soc": "13-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0409,
+  "robot": 0.05
+ },
+ "0996": {
+  "soc": "13-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0409,
+  "robot": 0.05
+ },
+ "0998": {
+  "soc": "13-1030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0409,
+  "robot": 0.05
+ },
+ "0999": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1001": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1008": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1010": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1015": {
+  "soc": "25-4000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.1609,
+  "robot": 0.1619
+ },
+ "1016": {
+  "soc": "25-4000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.1609,
+  "robot": 0.1619
+ },
+ "1020": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1035": {
+  "soc": "27-30XX",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.3485,
+  "robot": 0.0122
+ },
+ "1040": {
+  "soc": "27-30XX",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.3485,
+  "robot": 0.0122
+ },
+ "1046": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "1051": {
+  "soc": "27-20XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0354,
+  "robot": 0.0563
+ },
+ "1054": {
+  "soc": "27-20XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0354,
+  "robot": 0.0563
+ },
+ "1056": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1060": {
+  "soc": "27-4021",
+  "socTitle": "Photographers",
+  "socCount": 1,
+  "observed": 0.195,
+  "robot": 0.2027
+ },
+ "1071": {
+  "soc": "27-20XX",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0354,
+  "robot": 0.0563
+ },
+ "1082": {
+  "soc": "27-3043",
+  "socTitle": "Writers and Authors",
+  "socCount": 1,
+  "observed": 0.3958,
+  "robot": 0.0
+ },
+ "1083": {
+  "soc": "27-3042",
+  "socTitle": "Technical Writers",
+  "socCount": 1,
+  "observed": 0.4747,
+  "robot": 0.0
+ },
+ "1084": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1087": {
+  "soc": "27-3041",
+  "socTitle": "Editors",
+  "socCount": 1,
+  "observed": 0.3283,
+  "robot": 0.0
+ },
+ "1099": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "1101": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1102": {
+  "soc": "13-1023",
+  "socTitle": null,
+  "socCount": 1,
+  "observed": null,
+  "robot": 0.0
+ },
+ "1103": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1104": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1105": {
+  "soc": "13-1023",
+  "socTitle": null,
+  "socCount": 1,
+  "observed": null,
+  "robot": 0.0
+ },
+ "1106": {
+  "soc": "43-30XX",
+  "socTitle": null,
+  "socCount": 7,
+  "observed": 0.176,
+  "robot": 0.357
+ },
+ "1107": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "1109": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1130": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1140": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1144": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1145": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1146": {
+  "soc": "13-1161",
+  "socTitle": "Market Research Analysts and Marketing Specialists",
+  "socCount": 1,
+  "observed": 0.6483,
+  "robot": 0.0
+ },
+ "1147": {
+  "soc": "13-1161",
+  "socTitle": "Market Research Analysts and Marketing Specialists",
+  "socCount": 1,
+  "observed": 0.6483,
+  "robot": 0.0
+ },
+ "1150": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1152": {
+  "soc": "51-1011",
+  "socTitle": "First-Line Supervisors of Production and Operating Workers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.1011
+ },
+ "1160": {
+  "soc": "13-2051",
+  "socTitle": "Financial and Investment Analysts",
+  "socCount": 1,
+  "observed": 0.5716,
+  "robot": 0.0
+ },
+ "1163": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "1165": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "1169": {
+  "soc": "13-2081",
+  "socTitle": "Tax Examiners and Collectors, and Revenue Agents",
+  "socCount": 1,
+  "observed": 0.0275,
+  "robot": 0.0
+ },
+ "1170": {
+  "soc": "41-9020",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.3185,
+  "robot": 0.0137
+ },
+ "1171": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "1173": {
+  "soc": "11-9141",
+  "socTitle": "Property, Real Estate, and Community Association Managers",
+  "socCount": 1,
+  "observed": 0.1653,
+  "robot": 0.1333
+ },
+ "1176": {
+  "soc": "11-9141",
+  "socTitle": "Property, Real Estate, and Community Association Managers",
+  "socCount": 1,
+  "observed": 0.1653,
+  "robot": 0.1333
+ },
+ "1199": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1202": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1210": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1220": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1221": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1222": {
+  "soc": "23-1000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.2511,
+  "robot": 0.0022
+ },
+ "1223": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1224": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1226": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1299": {
+  "soc": "23-2000",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.1696,
+  "robot": 0.0
+ },
+ "1301": {
+  "soc": "19-2099",
+  "socTitle": "Physical Scientists, All Other",
+  "socCount": 1,
+  "observed": 0.0379,
+  "robot": 0.0706
+ },
+ "1306": {
+  "soc": "19-2010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.3288,
+  "robot": 0.0582
+ },
+ "1310": {
+  "soc": "19-2010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.3288,
+  "robot": 0.0582
+ },
+ "1311": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "1313": {
+  "soc": "19-2040",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0575,
+  "robot": 0.1035
+ },
+ "1315": {
+  "soc": "19-2040",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0575,
+  "robot": 0.1035
+ },
+ "1316": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "1320": {
+  "soc": "19-2030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.2228,
+  "robot": 0.6832
+ },
+ "1321": {
+  "soc": "19-2030",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.2228,
+  "robot": 0.6832
+ },
+ "1330": {
+  "soc": "19-2010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.3288,
+  "robot": 0.0582
+ },
+ "1340": {
+  "soc": "19-2021",
+  "socTitle": "Atmospheric and Space Scientists",
+  "socCount": 1,
+  "observed": 0.038,
+  "robot": 0.025
+ },
+ "1341": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "1350": {
+  "soc": "19-2040",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0575,
+  "robot": 0.1035
+ },
+ "1360": {
+  "soc": "19-2040",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0575,
+  "robot": 0.1035
+ },
+ "1361": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "1370": {
+  "soc": "17-1000",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.045,
+  "robot": 0.0315
+ },
+ "1371": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "1372": {
+  "soc": "17-1000",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.045,
+  "robot": 0.0315
+ },
+ "1373": {
+  "soc": "17-1000",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.045,
+  "robot": 0.0315
+ },
+ "1374": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "1380": {
+  "soc": "17-2131",
+  "socTitle": "Materials Engineers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.0
+ },
+ "1382": {
+  "soc": "19-1010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0285,
+  "robot": 0.1678
+ },
+ "1384": {
+  "soc": "19-2099",
+  "socTitle": "Physical Scientists, All Other",
+  "socCount": 1,
+  "observed": 0.0379,
+  "robot": 0.0706
+ },
+ "1397": {
+  "soc": "19-4000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1377,
+  "robot": 0.6093
+ },
+ "1398": {
+  "soc": "19-2099",
+  "socTitle": "Physical Scientists, All Other",
+  "socCount": 1,
+  "observed": 0.0379,
+  "robot": 0.0706
+ },
+ "1399": {
+  "soc": "19-2099",
+  "socTitle": "Physical Scientists, All Other",
+  "socCount": 1,
+  "observed": 0.0379,
+  "robot": 0.0706
+ },
+ "1410": {
+  "soc": "25-4000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.1609,
+  "robot": 0.1619
+ },
+ "1411": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1412": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1420": {
+  "soc": "25-4000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.1609,
+  "robot": 0.1619
+ },
+ "1421": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1499": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1501": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1510": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1515": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1520": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1521": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1529": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1530": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1531": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "1541": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1550": {
+  "soc": "15-12XX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.4693,
+  "robot": 0.0263
+ },
+ "1599": {
+  "soc": "15-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.4113,
+  "robot": 0.0
+ },
+ "1601": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1603": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "1630": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1640": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1654": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1658": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "1667": {
+  "soc": "35-1010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0282,
+  "robot": 0.2248
+ },
+ "1670": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1699": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1701": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1702": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1710": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1712": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1715": {
+  "soc": "25-2050",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.0661,
+  "robot": 0.0445
+ },
+ "1720": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1725": {
+  "soc": "21-10XX",
+  "socTitle": null,
+  "socCount": 10,
+  "observed": 0.0459,
+  "robot": 0.0236
+ },
+ "1730": {
+  "soc": "19-30XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.1875,
+  "robot": 0.0242
+ },
+ "1740": {
+  "soc": "21-10XX",
+  "socTitle": null,
+  "socCount": 10,
+  "observed": 0.0459,
+  "robot": 0.0236
+ },
+ "1750": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1799": {
+  "soc": "25-XXXX",
+  "socTitle": null,
+  "socCount": 57,
+  "observed": 0.1396,
+  "robot": 0.0422
+ },
+ "1801": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1802": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1805": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "1810": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1811": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "1815": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "1822": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1825": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "1831": {
+  "soc": "13-20XX",
+  "socTitle": null,
+  "socCount": 13,
+  "observed": 0.2314,
+  "robot": 0.0186
+ },
+ "1849": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1850": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "1860": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1862": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1863": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "1881": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "1889": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1894": {
+  "soc": "13-2081",
+  "socTitle": "Tax Examiners and Collectors, and Revenue Agents",
+  "socCount": 1,
+  "observed": 0.0275,
+  "robot": 0.0
+ },
+ "1895": {
+  "soc": "13-1041",
+  "socTitle": "Compliance Officers",
+  "socCount": 1,
+  "observed": 0.1369,
+  "robot": 0.1166
+ },
+ "1896": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "1899": {
+  "soc": "33-3021",
+  "socTitle": "Detectives and Criminal Investigators",
+  "socCount": 1,
+  "observed": 0.0653,
+  "robot": 0.1034
+ },
+ "1910": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "1980": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "1981": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "1999": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2001": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2003": {
+  "soc": "13-1081",
+  "socTitle": "Logisticians",
+  "socCount": 1,
+  "observed": 0.1571,
+  "robot": 0.0
+ },
+ "2005": {
+  "soc": "43-30XX",
+  "socTitle": null,
+  "socCount": 7,
+  "observed": 0.176,
+  "robot": 0.357
+ },
+ "2010": {
+  "soc": "13-1081",
+  "socTitle": "Logisticians",
+  "socCount": 1,
+  "observed": 0.1571,
+  "robot": 0.0
+ },
+ "2030": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2032": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2091": {
+  "soc": "41-20XX",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.1223,
+  "robot": 0.7688
+ },
+ "2099": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2101": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2102": {
+  "soc": "43-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.3814,
+  "robot": 0.3388
+ },
+ "2110": {
+  "soc": "13-1111",
+  "socTitle": "Management Analysts",
+  "socCount": 1,
+  "observed": 0.2435,
+  "robot": 0.0
+ },
+ "2121": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "2123": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "2125": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "2130": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2131": {
+  "soc": "43-5XXX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0563,
+  "robot": 0.7481
+ },
+ "2144": {
+  "soc": "43-5XXX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0563,
+  "robot": 0.7481
+ },
+ "2150": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2151": {
+  "soc": "43-5XXX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0563,
+  "robot": 0.7481
+ },
+ "2152": {
+  "soc": "53-2000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.031,
+  "robot": 0.326
+ },
+ "2154": {
+  "soc": "53-2000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.031,
+  "robot": 0.326
+ },
+ "2161": {
+  "soc": "43-5XXX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0563,
+  "robot": 0.7481
+ },
+ "2181": {
+  "soc": "53-2000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.031,
+  "robot": 0.326
+ },
+ "2183": {
+  "soc": "53-2000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.031,
+  "robot": 0.326
+ },
+ "2185": {
+  "soc": "53-2000",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.031,
+  "robot": 0.326
+ },
+ "2186": {
+  "soc": "13-1199",
+  "socTitle": "Business Operations Specialists, All Other",
+  "socCount": 1,
+  "observed": 0.2271,
+  "robot": 0.0645
+ },
+ "2199": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "2210": {
+  "soc": "11-3021",
+  "socTitle": "Computer and Information Systems Managers",
+  "socCount": 1,
+  "observed": 0.1559,
+  "robot": 0.0
+ },
+ "2299": {
+  "soc": "15-12YY",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.4693,
+  "robot": 0.0263
+ },
+ "2501": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2502": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2504": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2601": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2602": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2604": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2606": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2608": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2610": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2801": {
+  "soc": "47-2111",
+  "socTitle": "Electricians",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.3289
+ },
+ "2805": {
+  "soc": "47-2111",
+  "socTitle": "Electricians",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.3289
+ },
+ "2810": {
+  "soc": "47-2111",
+  "socTitle": "Electricians",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.3289
+ },
+ "2854": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "2892": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "3101": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "3105": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "3106": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "3111": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "3301": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "3306": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "3314": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "3359": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "3378": {
+  "soc": "17-3000",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0469,
+  "robot": 0.362
+ },
+ "3401": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3414": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3416": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3428": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3501": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "3502": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "3511": {
+  "soc": "31-9000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0804,
+  "robot": 0.4501
+ },
+ "3513": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "3515": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "3546": {
+  "soc": "47-4061",
+  "socTitle": "Rail-Track Laying and Maintenance Equipment Operators",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 1.2055
+ },
+ "3566": {
+  "soc": "37-2010",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.9533
+ },
+ "3601": {
+  "soc": "47-2050",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 1.1377
+ },
+ "3602": {
+  "soc": "47-2050",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 1.1377
+ },
+ "3603": {
+  "soc": "47-2XXX",
+  "socTitle": null,
+  "socCount": 30,
+  "observed": 0.0049,
+  "robot": 0.9304
+ },
+ "3604": {
+  "soc": "47-2040",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.0,
+  "robot": 0.9003
+ },
+ "3605": {
+  "soc": "47-2161",
+  "socTitle": "Plasterers and Stucco Masons",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 1.0741
+ },
+ "3606": {
+  "soc": "47-2181",
+  "socTitle": "Roofers",
+  "socCount": 1,
+  "observed": 0.0157,
+  "robot": 0.5147
+ },
+ "3610": {
+  "soc": "47-2130",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.022,
+  "robot": 0.6461
+ },
+ "3701": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3703": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3705": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "3707": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3711": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3712": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3725": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "3727": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3769": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3801": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3802": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3806": {
+  "soc": "47-2211",
+  "socTitle": "Sheet Metal Workers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.8571
+ },
+ "3808": {
+  "soc": "47-2011",
+  "socTitle": "Boilermakers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.8795
+ },
+ "3809": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "3820": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3869": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "3901": {
+  "soc": "27-40XX",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.1034,
+  "robot": 0.2368
+ },
+ "3910": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "3940": {
+  "soc": "27-40XX",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.1034,
+  "robot": 0.2368
+ },
+ "4001": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "4010": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "4101": {
+  "soc": "47-2140",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.8152
+ },
+ "4102": {
+  "soc": "47-2140",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0,
+  "robot": 0.8152
+ },
+ "4104": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "4201": {
+  "soc": "47-2150",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0058,
+  "robot": 0.7884
+ },
+ "4204": {
+  "soc": "47-2150",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0058,
+  "robot": 0.7884
+ },
+ "4206": {
+  "soc": "47-2150",
+  "socTitle": null,
+  "socCount": 2,
+  "observed": 0.0058,
+  "robot": 0.7884
+ },
+ "4255": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4301": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "4352": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "4361": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4373": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "4445": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "4601": {
+  "soc": "51-7000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.005,
+  "robot": 0.8623
+ },
+ "4602": {
+  "soc": "51-7000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.005,
+  "robot": 0.8623
+ },
+ "4604": {
+  "soc": "51-7000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.005,
+  "robot": 0.8623
+ },
+ "4605": {
+  "soc": "51-7000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.005,
+  "robot": 0.8623
+ },
+ "4607": {
+  "soc": "47-2031",
+  "socTitle": "Carpenters",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.6951
+ },
+ "4616": {
+  "soc": "51-7000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.005,
+  "robot": 0.8623
+ },
+ "4701": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4714": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "4715": {
+  "soc": "51-4000",
+  "socTitle": null,
+  "socCount": 23,
+  "observed": 0.0011,
+  "robot": 0.973
+ },
+ "4717": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4737": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4741": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "4742": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "4745": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4749": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4754": {
+  "soc": "37-3010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0,
+  "robot": 1.0677
+ },
+ "4801": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4804": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4805": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4816": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4818": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4819": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4840": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4850": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "4855": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5001": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "5003": {
+  "soc": "37-3010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0,
+  "robot": 1.0677
+ },
+ "5026": {
+  "soc": "37-2021",
+  "socTitle": "Pest Control Workers",
+  "socCount": 1,
+  "observed": 0.046,
+  "robot": 0.6786
+ },
+ "5031": {
+  "soc": "45-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0034,
+  "robot": 1.1048
+ },
+ "5042": {
+  "soc": "37-3010",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0,
+  "robot": 1.0677
+ },
+ "5048": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "5201": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "5205": {
+  "soc": "47-4041",
+  "socTitle": "Hazardous Materials Removal Workers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.7195
+ },
+ "5210": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5220": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5221": {
+  "soc": "51-7000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.005,
+  "robot": 0.8623
+ },
+ "5301": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5306": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5309": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5313": {
+  "soc": "47-4021",
+  "socTitle": "Elevator and Escalator Installers and Repairers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.2564
+ },
+ "5317": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5318": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5323": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5334": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5350": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5352": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5378": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5401": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "5402": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5406": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5407": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5408": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5409": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5413": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5415": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5419": {
+  "soc": "51-8000",
+  "socTitle": null,
+  "socCount": 9,
+  "observed": 0.0154,
+  "robot": 0.8157
+ },
+ "5423": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "5426": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "5438": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "5440": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "5701": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "5703": {
+  "soc": "53-30XX",
+  "socTitle": null,
+  "socCount": 8,
+  "observed": 0.0035,
+  "robot": 1.6614
+ },
+ "5704": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "5705": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "5716": {
+  "soc": "47-2070",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0,
+  "robot": 1.1799
+ },
+ "5725": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "5729": {
+  "soc": "47-50YY",
+  "socTitle": null,
+  "socCount": 12,
+  "observed": 0.0,
+  "robot": 1.0565
+ },
+ "5736": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5737": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5738": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5767": {
+  "soc": "47-4051",
+  "socTitle": "Highway Maintenance Workers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 1.3765
+ },
+ "5782": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5784": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5786": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5788": {
+  "soc": "53-XXXX",
+  "socTitle": null,
+  "socCount": 44,
+  "observed": 0.0068,
+  "robot": 1.0042
+ },
+ "5801": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "5803": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "5806": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "5823": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "5876": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "6501": {
+  "soc": "47-5032",
+  "socTitle": "Explosives Workers, Ordnance Handling Experts, and Blasters",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 1.1591
+ },
+ "6502": {
+  "soc": "47-5032",
+  "socTitle": "Explosives Workers, Ordnance Handling Experts, and Blasters",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 1.1591
+ },
+ "6505": {
+  "soc": "47-5032",
+  "socTitle": "Explosives Workers, Ordnance Handling Experts, and Blasters",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 1.1591
+ },
+ "6511": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "6601": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "6605": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "6610": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "6641": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "6652": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "6656": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "6901": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "6904": {
+  "soc": "43-5XXX",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.0563,
+  "robot": 0.7481
+ },
+ "6907": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "6910": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "6912": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "6913": {
+  "soc": "47-4041",
+  "socTitle": "Hazardous Materials Removal Workers",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.7195
+ },
+ "6914": {
+  "soc": "27-1000",
+  "socTitle": null,
+  "socCount": 11,
+  "observed": 0.1373,
+  "robot": 0.1919
+ },
+ "6941": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "6968": {
+  "soc": "53-7XXX",
+  "socTitle": null,
+  "socCount": 15,
+  "observed": 0.0,
+  "robot": 1.3028
+ },
+ "7001": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "7002": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "7006": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ },
+ "7009": {
+  "soc": "53-7060",
+  "socTitle": null,
+  "socCount": 5,
+  "observed": 0.0,
+  "robot": 1.2782
+ },
+ "7301": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "7304": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "7305": {
+  "soc": "51-6000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0073,
+  "robot": 0.8032
+ },
+ "7401": {
+  "soc": "35-90XX",
+  "socTitle": null,
+  "socCount": 3,
+  "observed": 0.0245,
+  "robot": 1.1935
+ },
+ "7402": {
+  "soc": "51-3000",
+  "socTitle": null,
+  "socCount": 7,
+  "observed": 0.0,
+  "robot": 1.0326
+ },
+ "7404": {
+  "soc": "35-2000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0019,
+  "robot": 0.9968
+ },
+ "7405": {
+  "soc": "35-3011",
+  "socTitle": "Bartenders",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.8413
+ },
+ "7407": {
+  "soc": "51-3000",
+  "socTitle": null,
+  "socCount": 7,
+  "observed": 0.0,
+  "robot": 1.0326
+ },
+ "7408": {
+  "soc": "35-30XX",
+  "socTitle": null,
+  "socCount": 4,
+  "observed": 0.0,
+  "robot": 0.8528
+ },
+ "7420": {
+  "soc": "35-3031",
+  "socTitle": "Waiters and Waitresses",
+  "socCount": 1,
+  "observed": 0.0,
+  "robot": 0.6182
+ },
+ "7601": {
+  "soc": "39-YYYY",
+  "socTitle": null,
+  "socCount": 27,
+  "observed": 0.0191,
+  "robot": 0.4816
+ },
+ "7603": {
+  "soc": "39-5000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0051,
+  "robot": 0.4375
+ },
+ "8201": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "8255": {
+  "soc": "49-XXXX",
+  "socTitle": null,
+  "socCount": 50,
+  "observed": 0.0075,
+  "robot": 0.4361
+ },
+ "8268": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8601": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8602": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8610": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8801": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8810": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8840": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8852": {
+  "soc": "49-3000",
+  "socTitle": null,
+  "socCount": 14,
+  "observed": 0.0,
+  "robot": 0.3041
+ },
+ "8862": {
+  "soc": "53-6000",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.0195,
+  "robot": 0.7608
+ },
+ "9001": {
+  "soc": "27-40XX",
+  "socTitle": null,
+  "socCount": 6,
+  "observed": 0.1034,
+  "robot": 0.2368
+ },
+ "9003": {
+  "soc": "51-9000",
+  "socTitle": null,
+  "socCount": 29,
+  "observed": 0.0164,
+  "robot": 0.9534
+ }
+}

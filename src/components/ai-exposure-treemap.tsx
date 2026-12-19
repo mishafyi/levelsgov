@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useCallback, useState } from "react";
+import { titleCase } from "@/lib/format";
+import { ExposureTable } from "@/components/ai-exposure-table";
 
 export interface OccupationData {
   title: string;
@@ -13,6 +15,10 @@ export interface OccupationData {
   stem: boolean;
   exposure: number | null;
   exposure_rationale: string | null;
+  claude_usage: number | null;
+  robot_exposure: number | null;
+  soc: string | null;
+  soc_title: string | null;
 }
 
 export interface AgeExposure {
@@ -272,16 +278,6 @@ function formatPay(n: number | null): string {
   return "$" + Math.round(n).toLocaleString();
 }
 
-function titleCase(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/\b\w/g, (c) => c.toUpperCase())
-    .replace(/\bAnd\b/g, "and")
-    .replace(/\bOf\b/g, "of")
-    .replace(/\bThe\b/g, "the")
-    .replace(/\bIn\b/g, "in")
-    .replace(/\bFor\b/g, "for");
-}
 
 // ── Sidebar stats ──────────────────────────────────────────────────────
 
@@ -298,6 +294,16 @@ const Stats = React.memo(function Stats({ data, ageExposure, eduExposure }: { da
     }
   }
   const weightedAvg = weightedCount > 0 ? weightedSum / weightedCount : 0;
+
+  let claudeSum = 0,
+    claudeCount = 0;
+  for (const d of data) {
+    if (d.claude_usage != null) {
+      claudeSum += d.claude_usage * d.employees;
+      claudeCount += d.employees;
+    }
+  }
+  const claudeAvg = claudeCount > 0 ? claudeSum / claudeCount : 0;
 
   // Histogram: employees per exposure score 0-10
   const histogram = new Array(11).fill(0) as number[];
@@ -423,6 +429,25 @@ const Stats = React.memo(function Stats({ data, ageExposure, eduExposure }: { da
         </div>
         <div className="text-[11px] text-[#888894]">
           headcount-weighted, 0-10 scale
+        </div>
+      </div>
+
+      {/* Anthropic's observed exposure */}
+      <div className="flex flex-col gap-1.5">
+        <h3 className="text-[10px] font-semibold uppercase tracking-widest text-[#888894]">
+          Tasks seeing Claude use
+        </h3>
+        <div className="text-[28px] font-bold leading-none tracking-tight">
+          {(claudeAvg * 100).toFixed(0)}%
+        </div>
+        <div className="text-[11px] text-[#888894]">
+          headcount-weighted, from the{" "}
+          <a
+            href="https://www.anthropic.com/research/labor-market-impacts"
+            className="text-[#888894] underline"
+          >
+            Anthropic Economic Index
+          </a>
         </div>
       </div>
 
@@ -615,6 +640,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
   const rectsRef = useRef<Rect[]>([]);
   const catRectsRef = useRef<{ name: string; employees: number; rx: number; ry: number; rw: number; rh: number }[]>([]);
   const hoveredRef = useRef<Rect | null>(null);
+  const tappedRef = useRef<Rect | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef<{ x: number; y: number } | null>(null);
   const [magnifierOn, setMagnifierOn] = useState(false);
@@ -642,6 +668,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
     const dpr = window.devicePixelRatio || 1;
     const w = container.clientWidth;
     const h = container.clientHeight;
+    if (w === 0 || h === 0) return;
 
     canvas.width = w * dpr;
     canvas.height = h * dpr;
@@ -864,6 +891,8 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
     const dpr = window.devicePixelRatio || 1;
     const w = canvas.width / dpr;
     const h = canvas.height / dpr;
+    // A zero-size canvas makes drawImage throw, which takes the whole page down.
+    if (w === 0 || h === 0) return;
 
     // Draw treemap to buffer
     drawTreemap(bctx, w, h);
@@ -952,14 +981,18 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
         <span style="color:#888894;">Education</span><span style="text-align:right;">${d.top_education || "\u2014"}</span>
         <span style="color:#888894;">Group</span><span style="text-align:right;">${titleCase(d.category.replace(/ GROUP$| FAMILY$/, ""))}</span>
         <span style="color:#888894;">STEM</span><span style="text-align:right;">${d.stem ? "Yes" : "No"}</span>
+        ${d.claude_usage != null ? `<span style="color:#888894;">Tasks seeing Claude use</span><span style="text-align:right;">${Math.round(d.claude_usage * 100)}%</span>` : ""}
+        ${d.robot_exposure != null ? `<span style="color:#888894;">Robot exposure</span><span style="text-align:right;">${d.robot_exposure.toFixed(2)} / 3</span>` : ""}
       </div>
+      ${d.soc ? `<div style="font-size:10px;color:#666672;margin-top:4px;">Anthropic Economic Index, via SOC ${d.soc}${d.soc_title ? ` (${d.soc_title})` : ""}</div>` : ""}
       ${d.exposure_rationale ? `<div style="font-size:11px;color:#888894;margin-top:8px;line-height:1.4;border-top:1px solid rgba(255,255,255,0.06);padding-top:8px;">${d.exposure_rationale}</div>` : ""}
+      ${window.matchMedia("(hover: none)").matches ? `<div style="font-size:11px;color:#e0e0e8;margin-top:8px;">Tap again to see these employees</div>` : ""}
     `;
 
       const pad = 16;
       let tx = mx + pad;
       let ty = my - pad;
-      if (tx + 340 > window.innerWidth) tx = mx - 340 - pad;
+      if (tx + 340 > window.innerWidth) tx = Math.max(8, mx - 340 - pad);
       if (ty < 10) ty = my + pad;
       if (ty + 200 > window.innerHeight) ty = my - 200;
 
@@ -973,6 +1006,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
   const hideTooltip = useCallback(() => {
     const tt = tooltipRef.current;
     if (tt) tt.style.opacity = "0";
+    tappedRef.current = null;
   }, []);
 
   useEffect(() => {
@@ -988,11 +1022,13 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
       }, 120);
     };
     window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", hideTooltip, { passive: true });
     return () => {
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", hideTooltip);
     };
-  }, [data, doLayout, draw]);
+  }, [data, doLayout, draw, hideTooltip]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -1048,6 +1084,14 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
       for (let i = rectsRef.current.length - 1; i >= 0; i--) {
         const r = rectsRef.current[i];
         if (cx >= r.rx && cx < r.rx + r.rw && cy >= r.ry && cy < r.ry + r.rh) {
+          // Touch screens have no hover: the first tap shows the box's details, the second opens its employees.
+          if (window.matchMedia("(hover: none)").matches && tappedRef.current !== r) {
+            tappedRef.current = r;
+            hoveredRef.current = r;
+            draw();
+            showTooltip(r, e.clientX, e.clientY);
+            break;
+          }
           window.open(
             `/employment?occupational_series_code=${encodeURIComponent(r.series_code)}`,
             "_blank"
@@ -1056,7 +1100,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
         }
       }
     },
-    []
+    [draw, showTooltip]
   );
 
   const handleMouseLeave = useCallback(() => {
@@ -1067,9 +1111,10 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
   }, [draw, hideTooltip]);
 
   return (
-    <div className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden bg-[#0a0a0f] md:flex-row">
+    <>
+    <div className="flex flex-col bg-[#0a0a0f] md:h-[calc(100vh-3.5rem)] md:flex-row md:overflow-hidden">
       <Stats data={data} ageExposure={ageExposure} eduExposure={eduExposure} />
-      <div ref={containerRef} className="relative flex-1 overflow-hidden">
+      <div ref={containerRef} className="relative h-[75vh] overflow-hidden md:h-auto md:flex-1">
         <canvas
           ref={canvasRef}
           role="img"
@@ -1082,7 +1127,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
         {/* Magnifier toggle */}
         <button
           onClick={() => setMagnifierOn((v) => !v)}
-          className={`absolute right-3 top-3 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-all ${
+          className={`absolute right-3 top-3 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-all [@media(hover:none)]:hidden ${
             magnifierOn
               ? "border-white/40 bg-white/20 text-white shadow-lg shadow-black/30"
               : "border-white/20 bg-black/50 text-white/70 hover:bg-black/60 hover:text-white"
@@ -1116,5 +1161,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
         className="pointer-events-none fixed z-50 max-w-[340px] rounded-lg border border-white/[0.12] bg-[#12121a] px-4 py-3 text-[13px] leading-relaxed text-[#e0e0e8] opacity-0 shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-opacity duration-100"
       />
     </div>
+    <ExposureTable data={data} />
+    </>
   );
 }

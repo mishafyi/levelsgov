@@ -8,11 +8,12 @@ import {
   type AgeExposure,
 } from "@/components/ai-exposure-treemap";
 import aiScores from "../../data/ai-exposure-scores.json";
+import anthropicScores from "../../data/anthropic-exposure.json";
 
 export const metadata: Metadata = {
   title: "AI Exposure — Federal Workforce",
   description:
-    "How susceptible is each federal occupation to AI? Interactive treemap of 500+ occupation series, sized by headcount and colored by AI exposure score.",
+    "How exposed is each federal job to AI? 500+ occupation series by headcount, with an AI exposure score and Anthropic's data on the share of each job's tasks people already use Claude for.",
   alternates: { canonical: "/ai-exposure" },
 };
 
@@ -38,6 +39,11 @@ interface DimRow extends Record<string, unknown> {
 const scores = aiScores as Record<
   string,
   { score: number; rationale: string }
+>;
+
+const anthropic = anthropicScores as Record<
+  string,
+  { soc: string; socTitle: string | null; observed: number | null; robot: number | null }
 >;
 
 const scoreValues = Object.entries(scores)
@@ -144,6 +150,7 @@ export default async function AIExposurePage() {
 
   const data: OccupationData[] = rows.map((r) => {
     const scoreData = scores[r.occupational_series_code];
+    const anthropicData = anthropic[r.occupational_series_code];
     return {
       title: r.occupational_series,
       series_code: r.occupational_series_code,
@@ -155,6 +162,10 @@ export default async function AIExposurePage() {
       stem: r.is_stem,
       exposure: scoreData?.score ?? null,
       exposure_rationale: scoreData?.rationale ?? null,
+      claude_usage: anthropicData?.observed ?? null,
+      robot_exposure: anthropicData?.robot ?? null,
+      soc: anthropicData?.soc ?? null,
+      soc_title: anthropicData?.socTitle ?? null,
     };
   });
 
@@ -174,5 +185,44 @@ export default async function AIExposurePage() {
       avg: Number(r.employees) > 0 ? Number(r.weighted_exposure) / Number(r.employees) : 0,
     }));
 
-  return <OccupationTreemap data={data} ageExposure={ageExposure} eduExposure={eduExposure} />;
+  return (
+    <>
+      <OccupationTreemap data={data} ageExposure={ageExposure} eduExposure={eduExposure} />
+      <section className="mx-auto max-w-5xl px-4 pb-12 text-sm text-muted-foreground">
+        <h2 className="text-base font-semibold text-foreground">Sources</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>
+            Headcount and pay: <a className="underline" href="https://www.opm.gov/data/">OPM FedScope</a>.
+          </li>
+          <li>
+            AI score: Claude Opus rated each occupation series in March 2026 against a rubric of digital work, routine
+            cognition, physical presence, interpersonal labor and regulatory constraints.
+          </li>
+          <li>
+            Claude use and robot exposure: the{" "}
+            <a className="underline" href="https://huggingface.co/datasets/Anthropic/EconomicIndex">
+              Anthropic Economic Index
+            </a>{" "}
+            (CC BY;{" "}
+            <a className="underline" href="https://www.anthropic.com/research/labor-market-impacts">
+              observed exposure
+            </a>
+            , December 2026 update;{" "}
+            <a className="underline" href="https://www.anthropic.com/research/what-work-can-robots-do">
+              robot exposure
+            </a>
+            ), built on O*NET data from the U.S. Department of Labor (CC BY 4.0). Occupation series are matched to SOC
+            codes through the{" "}
+            <a
+              className="underline"
+              href="https://www.eeoc.gov/federal-sector/management-directive/eeoc-federal-sector-occupation-cross-classification-table"
+            >
+              EEOC&apos;s cross-classification table
+            </a>
+            ; where a series maps to a group of SOC codes, its scores are the group&apos;s average.
+          </li>
+        </ul>
+      </section>
+    </>
+  );
 }

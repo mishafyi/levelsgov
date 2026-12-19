@@ -168,7 +168,7 @@ const DEFAULT_VISIBLE_DESKTOP = [
 ];
 
 const DEFAULT_VISIBLE_MOBILE = [
-  "agency",
+  "occupational_series",
   "grade",
   "annualized_adjusted_basic_pay",
 ];
