@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- GitHub social preview, 1280×640. Render in this folder: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1280,640 --screenshot=social-preview.png social-preview.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: radial-gradient(120% 120% at 0% 0%, #1b1b28 0%, #0a0a0f 60%);
+    color: #f4f4f7; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    display: flex; align-items: center; gap: 48px; padding: 0 64px; box-sizing: border-box;
+  }
+  .text { width: 520px; flex: none; }
+  .brand { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; }
+  h1 { font-size: 58px; line-height: 1.04; letter-spacing: -2px; margin: 28px 0 20px; font-weight: 800; }
+  h1 span { color: #f59e0b; }
+  p { font-size: 24px; line-height: 1.4; color: #b4b4c0; margin: 0; }
+  .chips { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+  .chip { font-size: 17px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); color: #e0e0e8; }
+  .shot { flex: 1; height: 500px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12);
+          box-shadow: 0 24px 80px rgba(0,0,0,0.6); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand">🏛️ LevelsGov</div>
+    <h1>Like levels.fyi, but for the <span>U.S. government</span></h1>
+    <p>Pay, headcount and AI exposure for 2M+ federal employees, from OPM's own data.</p>
+    <div class="chips">
+      <div class="chip">500+ occupations</div>
+      <div class="chip">Anthropic Economic Index</div>
+      <div class="chip">Open source</div>
+    </div>
+  </div>
+  <div class="shot"><img src="ai-exposure.png" alt=""></div>
+</body>
+</html>

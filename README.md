@@ -1,8 +1,14 @@
 # LevelsGov
 
-**Open-source federal workforce intelligence.** Browse, explore, and visualize U.S. federal employee compensation and workforce data from the Office of Personnel Management (OPM).
+**Like levels.fyi, but for the U.S. government.** Pay, headcount, hires, departures and AI exposure for 2M+ federal employees, from the Office of Personnel Management's (OPM) own data.
 
 **[levelsgov.com](https://levelsgov.com)**
+
+[![Live site](https://img.shields.io/badge/live-levelsgov.com-0b5cff?style=flat-square)](https://levelsgov.com)
+[![Data: OPM FedScope](https://img.shields.io/badge/data-OPM_FedScope-1f2937?style=flat-square)](https://www.opm.gov/data/)
+[![Anthropic Economic Index](https://img.shields.io/badge/AI_data-Anthropic_Economic_Index-d97757?style=flat-square)](https://www.anthropic.com/economic-index)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
 <table>
   <tr>
@@ -44,6 +50,8 @@ Think of it as [levels.fyi](https://levels.fyi) but for the federal government.
 
 ### AI Exposure
 - Interactive treemap of 500+ federal occupations sized by headcount and colored by AI exposure score
+- For each occupation, the share of its tasks people already use Claude for and how much of it robots can do, from the [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) (CC BY), matched to OPM series through the EEOC's SOC crosswalk (`scripts/anthropic_exposure.py`)
+- Every occupation ranked by headcount, AI score, Claude use or robots
 - Demographic breakdowns (age, education) for each occupation
 - Custom scoring methodology based on digital work, routine cognition, interpersonal labor, and regulatory criticality
 
