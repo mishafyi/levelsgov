@@ -112,14 +112,15 @@ DATABASE_URL=postgresql://localhost:5433/fedwork
 
 ### 4. Load OPM data
 
-The Python pipeline downloads each month's current files from [OPM's Federal Workforce Data API](https://data.opm.gov/get-data/api-access) (Parquet), converts them to pipe-delimited text and bulk-loads them into Postgres:
+The sync lists each month's current file on [OPM's Federal Workforce Data API](https://data.opm.gov/get-data/api-access), and [DuckDB](https://duckdb.org) loads each Parquet file straight into Postgres, one transaction per month:
 
 ```bash
-pip install psycopg2-binary requests pyarrow
-python3 scripts/download.py --months 18   # download + import ~18 months
+brew install duckdb                         # or: apk add duckdb
+pip install psycopg2-binary requests
+DUCKDB_EXTENSION_DIRECTORY=~/.duckdb/extensions python3 scripts/download.py --months 18
 ```
 
-Useful flags: `--dataset employment` (single dataset), `--dry-run` (preview only), `--no-import` (download without importing). To load one file directly, use `python3 scripts/import.py <dataset> <file>`.
+Useful flags: `--dataset employment` (single dataset), `--dry-run` (preview only).
 
 ### 5. Run the dev server
 

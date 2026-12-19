@@ -1,115 +1,65 @@
 #!/usr/bin/env python3
-"""Daily OPM data sync — check for updates, download, and import into PostgreSQL.
+"""Daily OPM data sync: each month's current file from OPM's Federal Workforce Data API, loaded into Postgres by
+DuckDB.
 
-Uses OPM's Federal Workforce Data API (https://data.opm.gov/get-data/api-access, no authentication):
-  GET https://data.opm.gov/api/v1/files/{dataset}?current=true          lists each month's current file
-  GET https://data.opm.gov/api/v1/files/{dataset}/{year}/{month}/{version}/download   streams it as Parquet
+  GET https://data.opm.gov/api/v1/files/{dataset}?current=true    lists each month's current file
+  DuckDB reads the file's Parquet from .../{dataset}/{year}/{month}/{version}/download and writes it into Postgres
+  through its postgres extension, in one transaction that replaces that month's rows. Employment is a snapshot:
+  only its newest month is loaded, and it replaces the table.
 
-Each Parquet file is converted to the pipe-delimited TXT that import.py loads.
+Files already loaded (by name, which carries OPM's version) are skipped. After a load the app's caches are
+revalidated.
 
 Usage:
     python3 scripts/download.py                       # daily sync (last 3 months)
     python3 scripts/download.py --months 18           # backfill 18 months
     python3 scripts/download.py --dataset employment  # one dataset only
-    python3 scripts/download.py --dry-run             # preview without downloading
-    python3 scripts/download.py --no-import           # download only
-    python3 scripts/download.py --latest-only         # skip older versions
+    python3 scripts/download.py --dry-run             # preview without loading
 """
 
 import argparse
-import hashlib
 import os
 import subprocess
 import sys
 import time
+import urllib.parse
 from datetime import datetime, timedelta
 
 import psycopg2
-import pyarrow as pa
-import pyarrow.compute as pc
-import pyarrow.csv as pacsv
-import pyarrow.parquet as pq
 import requests
-
-# ---------------------------------------------------------------------------
-# Configuration
-# ---------------------------------------------------------------------------
 
 API_BASE = "https://data.opm.gov/api/v1/files"
 DATASETS = ["employment", "accessions", "separations"]
+# Postgres column types to the DuckDB types their text values are cast to; text columns stay text.
+DUCKDB_TYPE = {"integer": "INTEGER", "bigint": "BIGINT", "numeric": "DOUBLE", "double precision": "DOUBLE", "date": "DATE"}
+EXTENSION_DIRECTORY = os.environ.get("DUCKDB_EXTENSION_DIRECTORY", "/opt/duckdb-extensions")
 LIST_TIMEOUT = 30
-DOWNLOAD_TIMEOUT = 600
 RETRIES = 4
 TRANSIENT_STATUS = {429, 500, 502, 503, 504}
-
-DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
-IMPORT_SCRIPT = os.path.join(SCRIPTS_DIR, "import.py")
-
-
-# ---------------------------------------------------------------------------
-# Database helpers
-# ---------------------------------------------------------------------------
-
-def get_connection():
-    """Return a psycopg2 connection using DATABASE_URL or local defaults."""
-    dsn = os.environ.get("DATABASE_URL")
-    if dsn:
-        return psycopg2.connect(dsn)
-    return psycopg2.connect(port=5433, dbname="fedwork")
-
-
-def get_imported_hashes() -> set[str]:
-    """Return file hashes already imported (status='complete')."""
-    try:
-        conn = get_connection()
-        cur = conn.cursor()
-        cur.execute("SELECT file_hash FROM data_imports WHERE status = 'complete'")
-        hashes = {row[0] for row in cur.fetchall()}
-        conn.close()
-        return hashes
-    except Exception as exc:
-        log(f"Warning: could not query data_imports: {exc}")
-        return set()
-
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def log(msg: str) -> None:
-    ts = datetime.now().strftime("%H:%M:%S")
-    print(f"[{ts}] {msg}")
-
-
-def sha256_hash(filepath: str) -> str:
-    h = hashlib.sha256()
-    with open(filepath, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def generate_months(count: int) -> list[str]:
-    """Generate YYYYMM strings going back `count` months from today."""
-    months: list[str] = []
-    dt = datetime.now().replace(day=1)
-    for _ in range(count):
-        months.append(dt.strftime("%Y%m"))
-        dt -= timedelta(days=1)
-        dt = dt.replace(day=1)
-    return months
 
 
 class OpmApiError(Exception):
     """OPM's API kept answering with a transient error; carries the request and the last response."""
 
 
-def get_with_retry(url: str, params: dict[str, str], stream: bool, timeout: int) -> requests.Response:
+class LoadError(Exception):
+    """DuckDB could not load a file into Postgres; carries the file and DuckDB's error."""
+
+
+def log(msg: str) -> None:
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def get_connection() -> "psycopg2.extensions.connection":
+    dsn = os.environ.get("DATABASE_URL")
+    return psycopg2.connect(dsn) if dsn else psycopg2.connect(port=5433, dbname="fedwork")
+
+
+def get_with_retry(url: str, params: dict[str, str], timeout: int) -> requests.Response:
     """GET with backoff on network errors, 429 and 5xx; other HTTP errors raise at once."""
     for attempt in range(1, RETRIES + 1):
         try:
-            resp = requests.get(url, params=params, stream=stream, timeout=timeout)
+            resp = requests.get(url, params=params, timeout=timeout)
             if resp.status_code in TRANSIENT_STATUS:
                 raise OpmApiError(f"GET {resp.url} -> {resp.status_code}: {resp.text[:300]}")
             resp.raise_for_status()
@@ -117,251 +67,182 @@ def get_with_retry(url: str, params: dict[str, str], stream: bool, timeout: int)
         except (requests.ConnectionError, requests.Timeout, OpmApiError) as exc:
             if attempt == RETRIES:
                 raise
-            wait = 2 ** attempt
+            wait = 2**attempt
             log(f"Warning: attempt {attempt} of {RETRIES} failed ({exc}); retrying in {wait}s")
             time.sleep(wait)
     raise AssertionError("unreachable")
 
 
-# ---------------------------------------------------------------------------
-# Discovery
-# ---------------------------------------------------------------------------
+def generate_months(count: int) -> list[str]:
+    """YYYYMM strings going back `count` months from today."""
+    months: list[str] = []
+    dt = datetime.now().replace(day=1)
+    for _ in range(count):
+        months.append(dt.strftime("%Y%m"))
+        dt = (dt - timedelta(days=1)).replace(day=1)
+    return months
 
-def discover_files(datasets: list[str], months: list[str], all_versions: bool) -> list[dict]:
-    """List each dataset's files on OPM and keep those in the month window."""
+
+def discover_files(datasets: list[str], months: list[str]) -> list[dict]:
+    """Each dataset's current file per month in the window, newest month first."""
     found: list[dict] = []
-    params = {} if all_versions else {"current": "true"}
     for dataset in datasets:
-        files = get_with_retry(f"{API_BASE}/{dataset}", params, False, LIST_TIMEOUT).json()
-        for f in files:
+        for f in get_with_retry(f"{API_BASE}/{dataset}", {"current": "true"}, LIST_TIMEOUT).json():
             month = f"{f['year']}{f['month']}"
-            if month not in months:
-                continue
-            found.append({
-                "dataset": dataset,
-                "month": month,
-                "version": f["version"],
-                "filename": f"{dataset}_{month}_{f['version']}.txt",
-                "url": f"{API_BASE}/{dataset}/{f['year']}/{f['month']}/{f['version']}/download",
-            })
-    print(f"  Found {len(found)} files.")
-    found.sort(key=lambda x: (x["dataset"], x["month"], x["version"]), reverse=True)
+            if month in months:
+                found.append({
+                    "dataset": dataset,
+                    "month": month,
+                    "filename": f"{dataset}_{month}_{f['version']}",
+                    "url": f"{API_BASE}/{dataset}/{f['year']}/{f['month']}/{f['version']}/download",
+                })
+    found.sort(key=lambda x: (x["dataset"], x["month"]), reverse=True)
     return found
 
 
-# ---------------------------------------------------------------------------
-# Download & import
-# ---------------------------------------------------------------------------
+def loaded_filenames() -> set[str]:
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT filename FROM data_imports WHERE status = 'complete'")
+        return {row[0] for row in cur.fetchall()}
 
-def parquet_to_txt(parquet_path: str, txt_path: str) -> None:
-    """Write the Parquet file as import.py's pipe-delimited TXT, a batch at a time.
 
-    Nulls become empty fields. Some tenure texts put words in double quotes, which COPY's CSV mode would read as
-    quoting, so they become single quotes; a value with the delimiter or a newline makes the writer raise.
+def table_columns(table: str) -> list[tuple[str, str]]:
+    """The table's (column, type) pairs."""
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT column_name, data_type FROM information_schema.columns WHERE table_schema = 'public' AND table_name = %s",
+            (table,),
+        )
+        return cur.fetchall()
+
+
+def load_sql(item: dict, columns: list[tuple[str, str]], import_id: int) -> str:
+    """One transaction: replace the rows of the last load of this file's month, insert the Parquet file's rows tagged
+    with import_id, and complete the load's record. A monthly file also carries late actions dated in earlier months,
+    so rows are replaced by the load that brought them (import_id), never by date; employment, a snapshot, replaces
+    the table.
+
+    INSERT ... BY NAME takes the file's columns the table has (COLUMNS with a lambda), each type group cast in one
+    expression; table columns the file lacks (id, import_id) get their defaults. OPM writes REDACTED for a withheld
+    value, which becomes NULL.
     """
-    source = pq.ParquetFile(parquet_path)
-    options = pacsv.WriteOptions(include_header=True, delimiter="|", quoting_style="none", quoting_header="none")
-    with pacsv.CSVWriter(txt_path, source.schema_arrow, write_options=options) as writer:
-        for batch in source.iter_batches(batch_size=100_000):
-            columns = [
-                pc.replace_substring(c, '"', "'") if pa.types.is_string(c.type) or pa.types.is_large_string(c.type) else c
-                for c in batch.columns
-            ]
-            writer.write_batch(pa.record_batch(columns, schema=batch.schema))
+    table, month = item["dataset"], item["month"]
+    groups: dict[str, list[str]] = {}
+    for name, data_type in columns:
+        # id and import_id are the table's own; COLUMNS() that matches no file column is an error.
+        if name not in ("id", "import_id", "employee_count"):
+            groups.setdefault(DUCKDB_TYPE.get(data_type, "VARCHAR"), []).append(name)
+    selects = [
+        f"NULLIF(COLUMNS(c -> list_contains({names}, c)), 'REDACTED')"
+        if duck_type == "VARCHAR"
+        else f"CAST(NULLIF(NULLIF(COLUMNS(c -> list_contains({names}, c)), 'REDACTED'), '') AS {duck_type})"
+        for duck_type, names in groups.items()
+    ] + ["CAST(NULLIF(\"count\", 'REDACTED') AS INTEGER) AS employee_count", f"{import_id} AS import_id"]
+    previous = (
+        "dataset_type = 'employment'" if table == "employment" else f"dataset_type = '{table}' AND snapshot_month = '{month}'"
+    )
+    replace = (
+        f"DELETE FROM pg.{table}"
+        if table == "employment"
+        else f"DELETE FROM pg.{table} WHERE import_id IN (SELECT id FROM pg.data_imports WHERE status = 'complete' AND {previous})"
+    )
+    return f"""
+.bail on
+-- Without .bail the CLI runs the statements after a failed INSERT, COMMIT included.
+SET extension_directory = '{EXTENSION_DIRECTORY}';
+INSTALL httpfs; LOAD httpfs; INSTALL postgres; LOAD postgres;
+SET force_download = true; -- OPM's API answers GET, not HEAD
+ATTACH '' AS pg (TYPE postgres); -- libpq reads the PG* variables, so no password is in this text
+BEGIN TRANSACTION;
+{replace};
+INSERT INTO pg.{table} BY NAME SELECT {", ".join(selects)} FROM read_parquet('{item["url"]}');
+UPDATE pg.data_imports SET status = 'superseded' WHERE status = 'complete' AND {previous};
+UPDATE pg.data_imports SET status = 'complete', row_count = (SELECT count(*) FROM pg.{table} WHERE import_id = {import_id})
+  WHERE id = {import_id};
+COMMIT;
+"""
 
 
-def download_file(url: str, dest_path: str) -> bool:
-    """Stream-download a Parquet file and convert it to dest_path's TXT. Returns True on success."""
-    parquet_path = dest_path + ".parquet"
-    tmp_path = dest_path + ".tmp"
-    try:
-        resp = get_with_retry(url, {}, True, DOWNLOAD_TIMEOUT)
-        downloaded = 0
-        with open(parquet_path, "wb") as f:
-            for chunk in resp.iter_content(chunk_size=1 << 20):
-                f.write(chunk)
-                downloaded += len(chunk)
-                print(f"\r    {downloaded / (1 << 20):.1f} MB", end="", flush=True)
-        print(f"\r    {downloaded / (1 << 20):.1f} MB Parquet, converting ...          ")
-        parquet_to_txt(parquet_path, tmp_path)
-        os.rename(tmp_path, dest_path)
-        print(f"    -> {os.path.basename(dest_path)}")
-        return True
-    except Exception as exc:
-        print(f"\n    Download failed: {url}: {exc}")
-        for p in (tmp_path, dest_path):
-            if os.path.exists(p):
-                os.remove(p)
-        return False
-    finally:
-        if os.path.exists(parquet_path):
-            os.remove(parquet_path)
+def libpq_environment() -> dict[str, str]:
+    """DATABASE_URL as libpq's PG* variables, which DuckDB's postgres extension reads."""
+    u = urllib.parse.urlsplit(os.environ["DATABASE_URL"])
+    return {
+        **os.environ,
+        "PGHOST": u.hostname or "localhost",
+        "PGPORT": str(u.port or 5432),
+        "PGUSER": urllib.parse.unquote(u.username or ""),
+        "PGPASSWORD": urllib.parse.unquote(u.password or ""),
+        "PGDATABASE": u.path.lstrip("/"),
+    }
 
 
-def run_import(dataset: str, filepath: str) -> bool:
-    """Run scripts/import.py for a given file."""
-    result = subprocess.run(
-        [sys.executable, IMPORT_SCRIPT, dataset, filepath],
-        capture_output=False,
-    )
-    return result.returncode == 0
+def record(sql: str, params: tuple) -> int:
+    with get_connection() as conn, conn.cursor() as cur:
+        cur.execute(sql, params)
+        return cur.fetchone()[0] if cur.description else 0
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
+def load(item: dict, columns: list[tuple[str, str]], env: dict[str, str]) -> None:
+    """Load one file under a pending data_imports row, which the load completes or this marks as an error."""
+    import_id = record(
+        "INSERT INTO data_imports (dataset_type, filename, snapshot_month, status) VALUES (%s, %s, %s, 'pending') RETURNING id",
+        (item["dataset"], item["filename"], item["month"]),
+    )
+    result = subprocess.run(["duckdb"], input=load_sql(item, columns, import_id), text=True, capture_output=True, env=env)
+    if result.returncode != 0:
+        record("UPDATE data_imports SET status = 'error' WHERE id = %s", (import_id,))
+        raise LoadError(f"{item['filename']} ({item['url']}): {result.stderr.strip()}")
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Daily OPM data sync — check, download, import.",
-    )
-    parser.add_argument(
-        "--dry-run", action="store_true",
-        help="Show what would be downloaded without action.",
-    )
-    parser.add_argument(
-        "--months", type=int, default=3,
-        help="How many months back to check (default: 3).",
-    )
-    parser.add_argument(
-        "--dataset", choices=DATASETS,
-        help="Sync only one dataset.",
-    )
-    parser.add_argument(
-        "--no-import", action="store_true",
-        help="Download files but skip database import.",
-    )
-    parser.add_argument(
-        "--latest-only", action="store_true",
-        help="Deprecated: keeping only the latest version is now the default.",
-    )
-    parser.add_argument(
-        "--all-versions", action="store_true",
-        help="Import every available version of each month "
-             "(default: latest version only, to avoid double-counting).",
-    )
+
+def revalidate_cache() -> None:
+    """Ask the app to drop its cached stats and pages; a failure is reported, the load stands."""
+    url = os.environ.get("REVALIDATE_URL", "http://localhost:3000/api/revalidate")
+    resp = requests.post(url, json={"token": os.environ.get("REVALIDATE_TOKEN", "")}, timeout=30)
+    if resp.status_code == 200:
+        log("Cache revalidated.")
+    else:
+        log(f"Warning: cache revalidation at {url} answered {resp.status_code}: {resp.text[:200]}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Daily OPM data sync: list, then load with DuckDB.")
+    parser.add_argument("--dry-run", action="store_true", help="Show what would be loaded.")
+    parser.add_argument("--months", type=int, default=3, help="How many months back to check (default: 3).")
+    parser.add_argument("--dataset", choices=DATASETS, help="Sync only one dataset.")
     args = parser.parse_args()
-
     if args.months < 1:
         sys.exit("Error: --months must be a positive integer.")
 
     t0 = time.time()
-    os.makedirs(DATA_DIR, exist_ok=True)
-
-    target_datasets = [args.dataset] if args.dataset else DATASETS
+    datasets = [args.dataset] if args.dataset else DATASETS
     months = generate_months(args.months)
+    log(f"OPM sync: {', '.join(datasets)}, {months[-1]} to {months[0]}")
 
-    log("OPM Data Sync")
-    print(f"  Datasets: {', '.join(target_datasets)}")
-    print(f"  Window:   {months[-1]} to {months[0]} ({len(months)} months)")
-    print(f"  Output:   {DATA_DIR}/")
-    print()
-
-    # What's already imported?
-    imported_hashes = get_imported_hashes()
-    log(f"{len(imported_hashes)} file(s) already in database.")
-    print()
-
-    # Discover available files on OPM
-    log("Discovering available files ...")
-    available = discover_files(target_datasets, months, args.all_versions)
-
-    if not available:
-        log("No files found on OPM. Data may not be published yet.")
+    available = discover_files(datasets, months)
+    newest_employment = max((i["month"] for i in available if i["dataset"] == "employment"), default=None)
+    # Employment is a snapshot: only its newest month, which replaces the table.
+    available = [i for i in available if i["dataset"] != "employment" or i["month"] == newest_employment]
+    done = loaded_filenames()
+    to_load = [i for i in available if i["filename"] not in done]
+    log(f"{len(available)} current file(s), {len(to_load)} to load.")
+    if args.dry_run or not to_load:
+        for item in to_load:
+            print(f"  would load {item['filename']}")
         return
 
-    # Keep only the highest version per dataset-month unless --all-versions.
-    # Importing multiple versions of the same month would double-count it.
-    if not args.all_versions:
-        best: dict[tuple[str, str], dict] = {}
-        for item in available:
-            key = (item["dataset"], item["month"])
-            if key not in best or item["version"] > best[key]["version"]:
-                best[key] = item
-        available = sorted(best.values(), key=lambda x: (x["dataset"], x["month"]), reverse=True)
-        log(f"Latest version per month: {len(available)} file(s).")
-
-    # Employment is a point-in-time snapshot dataset: the app assumes the
-    # employment table holds exactly one (the latest) month, so only the
-    # newest available employment month is processed. Accessions and
-    # separations are flow datasets and accumulate months.
-    emp_months = [i["month"] for i in available if i["dataset"] == "employment"]
-    if emp_months:
-        newest_emp = max(emp_months)
-        before = len(available)
-        available = [
-            i for i in available
-            if i["dataset"] != "employment" or i["month"] == newest_emp
-        ]
-        dropped = before - len(available)
-        if dropped:
-            log(f"Employment: newest month {newest_emp} only ({dropped} older file(s) skipped).")
-
-    # Determine what needs downloading/importing
-    to_process: list[dict] = []
-    skipped = 0
-
-    for item in available:
-        dest = os.path.join(DATA_DIR, item["filename"])
-        item["filepath"] = dest
-
-        if os.path.isfile(dest):
-            file_hash = sha256_hash(dest)
-            if file_hash in imported_hashes:
-                skipped += 1
-                continue
-            # File on disk but not in DB — needs import only
-            item["needs_download"] = False
-        else:
-            item["needs_download"] = True
-
-        to_process.append(item)
-
-    print()
-    log(f"{skipped} up-to-date, {len(to_process)} to process.")
-
-    if not to_process:
-        elapsed = time.time() - t0
-        log(f"Everything current. ({elapsed:.0f}s)")
-        return
-
-    # Dry run output
-    if args.dry_run:
-        print()
-        for item in to_process:
-            action = "download+import" if item["needs_download"] else "import-only"
-            print(f"  [{action:16s}] {item['filename']}")
-        log(f"Dry run complete. {len(to_process)} file(s) would be processed.")
-        return
-
-    # Process files
-    print()
-    success = 0
+    env = libpq_environment()
+    columns = {d: table_columns(d) for d in {i["dataset"] for i in to_load}}
     failed = 0
-
-    for i, item in enumerate(to_process, 1):
-        log(f"[{i}/{len(to_process)}] {item['filename']}")
-
-        if item["needs_download"]:
-            if not download_file(item["url"], item["filepath"]):
-                failed += 1
-                continue
-
-        if args.no_import:
-            success += 1
-            continue
-
-        if run_import(item["dataset"], item["filepath"]):
-            success += 1
-        else:
-            log(f"  FAILED to import {item['filename']}")
+    for n, item in enumerate(to_load, 1):
+        log(f"[{n}/{len(to_load)}] {item['filename']}")
+        try:
+            load(item, columns[item["dataset"]], env)
+        except LoadError as exc:
+            log(f"  FAILED: {exc}")
             failed += 1
-
-    elapsed = time.time() - t0
-    print()
-    log(f"Done. {success} succeeded, {failed} failed. ({elapsed:.0f}s)")
-
-    if failed > 0:
+    revalidate_cache()
+    log(f"Done: {len(to_load) - failed} loaded, {failed} failed ({time.time() - t0:.0f}s).")
+    if failed:
         sys.exit(1)
 
 

@@ -17,9 +17,11 @@ RUN npm run build
 FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
-# Python runtime for the OPM data-sync pipeline, executed inside this
-# container by a Coolify scheduled task: python3 scripts/download.py
-RUN apk add --no-cache python3 py3-psycopg2 py3-requests py3-pyarrow
+# The OPM data sync (scripts/download.py, a Coolify scheduled task in this container): Python lists OPM's files,
+# DuckDB loads each Parquet file straight into Postgres. Its extensions are installed here, where nextjs can read them.
+RUN apk add --no-cache python3 py3-psycopg2 py3-requests duckdb && \
+    duckdb -c "SET extension_directory='/opt/duckdb-extensions'; INSTALL httpfs; INSTALL postgres;" && \
+    chmod -R a+rX /opt/duckdb-extensions
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
@@ -27,9 +29,6 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --chown=nextjs:nodejs scripts ./scripts
-# Download target for OPM data files (mount a volume here to persist
-# downloads across deploys; imports are hash-deduped either way)
-RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
 
 USER nextjs
 EXPOSE 3000
