@@ -21,7 +21,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getStats, getHomepageInsights } from "@/lib/filters";
+import { getStats, getHomepageInsights, getFilterOptions } from "@/lib/filters";
+import { JobSearch } from "@/components/job-search";
 import { HorizontalBarChart, VerticalBarChart, NetChangeBarChart, TreemapChart, AreaLineChart, RadarPayChart, ScatterPayChart, DonutChart } from "@/components/home-charts";
 import { USPayMapLazy, USStateImpactMapLazy } from "@/components/us-pay-map-lazy";
 import { AnimatedNumber } from "@/components/animated-number";
@@ -35,10 +36,15 @@ function formatSnapshotDate(yyyymm: string): string {
 }
 
 export default async function HomePage() {
-  const [stats, insights] = await Promise.all([
+  const [stats, insights, filterOptions] = await Promise.all([
     getStats(),
     getHomepageInsights(),
+    getFilterOptions("employment"),
   ]);
+  const jobOptions = (filterOptions.occupations as { code: string; name: string }[]).map((o) => ({
+    value: o.code,
+    label: `${o.name} (${o.code})`,
+  }));
   const snapshotLabel = formatSnapshotDate(stats.latest_snapshot);
   const netChange = stats.total_accessions - stats.total_separations;
 
@@ -298,6 +304,7 @@ export default async function HomePage() {
           Federal workforce compensation data, transparent and searchable.
           Powered by OPM FedScope ({snapshotLabel}).
         </p>
+        <JobSearch options={jobOptions} />
       </div>
 
       {/* Key Stats */}
