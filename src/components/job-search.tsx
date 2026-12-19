@@ -11,7 +11,7 @@ export function JobSearch({ options }: { options: ComboboxOption[] }): React.JSX
         label="Jobs"
         options={options}
         value=""
-        onChange={(code) => router.push(`/employment?occupational_series_code=${encodeURIComponent(code)}`)}
+        onChange={(slug) => router.push(`/jobs/${slug}`)}
         placeholder="Find your job: its pay, grades and agencies"
       />
     </div>

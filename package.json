@@ -15,8 +15,10 @@
     "cmdk": "^1.1.1",
     "feed": "^6.0.0",
     "lucide-react": "^0.575.0",
+    "markdown-table": "^3.1.0",
     "motion": "^12.34.3",
     "next": "16.1.6",
+    "papaparse": "^5.7.2",
     "pg": "^8.18.0",
     "radix-ui": "^1.4.3",
     "react": "19.2.3",
@@ -30,6 +32,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/papaparse": "^5.5.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

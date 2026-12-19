@@ -24,3 +24,11 @@ export function titleCase(s: string): string {
     .replace(/\bIn\b/g, "in")
     .replace(/\bFor\b/g, "for");
 }
+
+/** "202610" as "October 2026". */
+export function formatSnapshotDate(yyyymm: string): string {
+  const year = yyyymm.slice(0, 4);
+  const month = yyyymm.slice(4, 6);
+  const date = new Date(Number(year), Number(month) - 1);
+  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+}

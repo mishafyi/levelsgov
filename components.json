@@ -19,5 +19,7 @@
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
-  "registries": {}
+  "registries": {
+    "@ballmac": "https://ui.ballmac.com/r/{style}/{name}.json"
+  }
 }

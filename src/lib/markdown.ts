@@ -1,0 +1,154 @@
+// The Markdown version of a page (`<page>.md`, or the page URL with `Accept: text/markdown`), for AI crawlers and
+// AI search: the same facts as the page, as text and tables, with links to the other pages' Markdown.
+import { markdownTable } from "markdown-table";
+import { formatNumber, formatPay, titleCase } from "@/lib/format";
+import { profileSlug, type Breakdown, type Profile, type ProfileKind, type ProfileListItem } from "@/lib/profiles";
+import { aiExposureText, anthropic, profileFaq, profileHeading, profileSummary, scores } from "@/lib/profile-text";
+
+export const SITE = "https://levelsgov.com";
+const TYPE = "text/markdown; charset=utf-8";
+const FOOTER =
+  "*Source: [LevelsGov](https://levelsgov.com), U.S. federal pay and workforce data from OPM's Federal Workforce Data.*";
+
+export function markdownResponse(markdown: string, pagePath: string): Response {
+  return new Response(markdown, {
+    headers: {
+      "Content-Type": TYPE,
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      Link: `<${SITE}${pagePath}>; rel="canonical"`,
+      Vary: "Accept",
+    },
+  });
+}
+
+export function markdownNotFound(message: string): Response {
+  return new Response(`# Not found\n\n${message}\n`, { status: 404, headers: { "Content-Type": TYPE, "Cache-Control": "no-store" } });
+}
+
+/** A `## heading`, its lines and a blank line, or nothing for no lines. */
+function section(heading: string, lines: string[]): string[] {
+  return lines.length === 0 ? [] : [`## ${heading}`, "", ...lines, ""];
+}
+
+function pay(n: number | null): string {
+  return n != null ? formatPay(n) : "—";
+}
+
+function breakdownTable(kind: ProfileKind, rows: Breakdown[], column: string): string[] {
+  if (rows.length === 0) return [];
+  return [
+    markdownTable(
+      [
+        [column, "Employees", "Median pay"],
+        ...rows.map((r) => [
+          `[${titleCase(r.name)}](${SITE}/${kind}/${profileSlug(kind, r.code, r.name)}.md)`,
+          formatNumber(r.employees),
+          pay(r.medianPay),
+        ]),
+      ],
+      { align: ["l", "r", "r"] }
+    ),
+  ];
+}
+
+export function profileMarkdown(p: Profile, asOf: string): string {
+  const faq = profileFaq(p, asOf);
+  const ai = aiExposureText(p);
+  const grades = p.byGrade.length
+    ? [
+        markdownTable(
+          [["Grade", "Employees", "Median pay"], ...p.byGrade.map((g) => [`GS-${g.code}`, formatNumber(g.employees), pay(g.medianPay)])],
+          { align: ["l", "r", "r"] }
+        ),
+      ]
+    : [];
+  return [
+    `# ${profileHeading(p)}`,
+    "",
+    profileSummary(p, asOf),
+    "",
+    ...section("Pay by GS grade", grades),
+    ...section("Agencies employing the most", breakdownTable("agencies", p.topAgencies, "Agency")),
+    ...section("Largest occupations", breakdownTable("jobs", p.topJobs, "Occupation")),
+    ...section("States with the most", breakdownTable("states", p.topStates, "State")),
+    ...section("AI exposure", ai ? [ai] : []),
+    ...section("Questions", faq.flatMap((x) => [`**${x.q}** ${x.a}`, ""])),
+    `Data: OPM Federal Workforce Data, ${asOf}. Page: ${SITE}/${p.kind}/${p.slug}. CSV: ${SITE}/api/profiles/${p.kind}/${encodeURIComponent(p.code)}`,
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function indexMarkdown(kind: ProfileKind, title: string, description: string, items: ProfileListItem[], asOf: string): string {
+  const column = kind === "jobs" ? "Occupation series" : kind === "agencies" ? "Agency" : "State";
+  return [
+    `# ${title}`,
+    "",
+    `${description} ${formatNumber(items.length)} in all, as of ${asOf}.`,
+    "",
+    markdownTable(
+      [
+        [column, "Employees", "Median pay"],
+        ...items.map((i) => [
+          `[${titleCase(i.name)}${kind === "jobs" ? ` (${i.code})` : ""}](${SITE}/${kind}/${i.slug}.md)`,
+          formatNumber(i.employees),
+          pay(i.medianPay),
+        ]),
+      ],
+      { align: ["l", "r", "r"] }
+    ),
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function aiExposureMarkdown(jobs: ProfileListItem[], asOf: string): string {
+  const rows = jobs.filter((j) => scores[j.code] || anthropic[j.code]);
+  let weighted = 0;
+  let counted = 0;
+  for (const j of rows) {
+    const observed = anthropic[j.code]?.observed;
+    if (observed != null) {
+      weighted += observed * j.employees;
+      counted += j.employees;
+    }
+  }
+  return [
+    "# AI exposure of the U.S. federal workforce",
+    "",
+    `Every federal occupation series with 50 or more employees, as of ${asOf}. People already use Claude for ${Math.round((weighted / counted) * 100)}% of federal job tasks that LLMs could speed up, weighted by headcount.`,
+    "",
+    "- **AI score**: how much AI can reshape the work, 0 to 10 (Claude Opus against a written rubric, March 2026).",
+    "- **Claude use**: the share of the occupation's tasks that LLMs could speed up and that people already use Claude for at work: Anthropic's observed exposure (Anthropic Economic Index, December 2026 update).",
+    "- **Robots**: how much of the work robots can already do, 0 to 3: Anthropic's robot exposure index.",
+    "",
+    "Occupation series are matched to SOC codes through the EEOC's cross-classification table; a series that maps to a group of SOC codes gets the group's average.",
+    "",
+    markdownTable(
+      [
+        ["Occupation series", "Employees", "AI score", "Claude use", "Robots"],
+        ...rows.map((j) => {
+          const a = anthropic[j.code];
+          return [
+            `[${titleCase(j.name)} (${j.code})](${SITE}/jobs/${j.slug}.md)`,
+            formatNumber(j.employees),
+            scores[j.code] ? `${scores[j.code].score}/10` : "—",
+            a?.observed != null ? `${Math.round(a.observed * 100)}%` : "—",
+            a?.robot != null ? a.robot.toFixed(2) : "—",
+          ];
+        }),
+      ],
+      { align: ["l", "r", "r", "r", "r"] }
+    ),
+    "",
+    "Sources: OPM Federal Workforce Data; Anthropic Economic Index (https://huggingface.co/datasets/Anthropic/EconomicIndex, CC BY), built on O*NET (U.S. Department of Labor, CC BY 4.0); EEOC Federal Sector Occupation Cross-Classification Table.",
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}

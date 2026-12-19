@@ -21,30 +21,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getStats, getHomepageInsights, getFilterOptions } from "@/lib/filters";
+import { getStats, getHomepageInsights } from "@/lib/filters";
+import { getProfileList } from "@/lib/profiles";
 import { JobSearch } from "@/components/job-search";
 import { HorizontalBarChart, VerticalBarChart, NetChangeBarChart, TreemapChart, AreaLineChart, RadarPayChart, ScatterPayChart, DonutChart } from "@/components/home-charts";
 import { USPayMapLazy, USStateImpactMapLazy } from "@/components/us-pay-map-lazy";
 import { AnimatedNumber } from "@/components/animated-number";
-import { formatNumber, formatPay } from "@/lib/format";
+import { formatNumber, formatPay, formatSnapshotDate, titleCase } from "@/lib/format";
 
-function formatSnapshotDate(yyyymm: string): string {
-  const year = yyyymm.slice(0, 4);
-  const month = yyyymm.slice(4, 6);
-  const date = new Date(Number(year), Number(month) - 1);
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-}
 
 export default async function HomePage() {
-  const [stats, insights, filterOptions] = await Promise.all([
+  const [stats, insights, jobs] = await Promise.all([
     getStats(),
     getHomepageInsights(),
-    getFilterOptions("employment"),
+    getProfileList("jobs"),
   ]);
-  const jobOptions = (filterOptions.occupations as { code: string; name: string }[]).map((o) => ({
-    value: o.code,
-    label: `${o.name} (${o.code})`,
-  }));
+  const jobOptions = jobs.map((j) => ({ value: j.slug, label: `${titleCase(j.name)} (${j.code})` }));
   const snapshotLabel = formatSnapshotDate(stats.latest_snapshot);
   const netChange = stats.total_accessions - stats.total_separations;
 

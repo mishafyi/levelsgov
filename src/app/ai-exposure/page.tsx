@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "AI Exposure — Federal Workforce",
   description:
     "How exposed is each federal job to AI? 500+ occupation series by headcount, with an AI exposure score and Anthropic's data on the share of each job's tasks people already use Claude for.",
-  alternates: { canonical: "/ai-exposure" },
+  alternates: { canonical: "/ai-exposure", types: { "text/markdown": "/ai-exposure.md" } },
 };
 
 interface OccRow extends Record<string, unknown> {

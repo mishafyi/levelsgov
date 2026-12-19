@@ -13,6 +13,9 @@ import {
 } from "@/components/ui/sheet";
 
 const links = [
+  { href: "/jobs", label: "Jobs" },
+  { href: "/agencies", label: "Agencies" },
+  { href: "/states", label: "States" },
   { href: "/employment", label: "Employment" },
   { href: "/accessions", label: "New Hires" },
   { href: "/separations", label: "Departures" },
