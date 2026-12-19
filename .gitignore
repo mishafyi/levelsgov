@@ -41,7 +41,7 @@ next-env.d.ts
 
 # data files
 /data/
-*.txt
+/*.txt
 
 # python
 __pycache__/
