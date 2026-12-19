@@ -112,10 +112,10 @@ DATABASE_URL=postgresql://localhost:5433/fedwork
 
 ### 4. Load OPM data
 
-The Python pipeline downloads OPM FedScope files and bulk-loads them into Postgres:
+The Python pipeline downloads each month's current files from [OPM's Federal Workforce Data API](https://data.opm.gov/get-data/api-access) (Parquet), converts them to pipe-delimited text and bulk-loads them into Postgres:
 
 ```bash
-pip install psycopg2-binary requests
+pip install psycopg2-binary requests pyarrow
 python3 scripts/download.py --months 18   # download + import ~18 months
 ```
 

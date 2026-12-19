@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Daily OPM data sync — check for updates, download, and import into PostgreSQL.
 
-Uses the direct OPM API:
-  GET https://data.opm.gov/api/blob/download/chunked/{dataset}_{YYYYMM}_{version}.txt
+Uses OPM's Federal Workforce Data API (https://data.opm.gov/get-data/api-access, no authentication):
+  GET https://data.opm.gov/api/v1/files/{dataset}?current=true          lists each month's current file
+  GET https://data.opm.gov/api/v1/files/{dataset}/{year}/{month}/{version}/download   streams it as Parquet
 
-No authentication required. Files are pipe-delimited TXT.
+Each Parquet file is converted to the pipe-delimited TXT that import.py loads.
 
 Usage:
     python3 scripts/download.py                       # daily sync (last 3 months)
@@ -21,22 +22,25 @@ import os
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 
 import psycopg2
+import pyarrow as pa
+import pyarrow.compute as pc
+import pyarrow.csv as pacsv
+import pyarrow.parquet as pq
 import requests
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-API_BASE = "https://data.opm.gov/api/blob/download/chunked"
+API_BASE = "https://data.opm.gov/api/v1/files"
 DATASETS = ["employment", "accessions", "separations"]
-MAX_VERSION = 5
-PROBE_TIMEOUT = 20
+LIST_TIMEOUT = 30
 DOWNLOAD_TIMEOUT = 600
-PROBE_WORKERS = 6
+RETRIES = 4
+TRANSIENT_STATUS = {429, 500, 502, 503, 504}
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -97,102 +101,50 @@ def generate_months(count: int) -> list[str]:
     return months
 
 
-def build_url(dataset: str, month: str, version: int) -> str:
-    return f"{API_BASE}/{dataset}_{month}_{version}.txt"
+class OpmApiError(Exception):
+    """OPM's API kept answering with a transient error; carries the request and the last response."""
+
+
+def get_with_retry(url: str, params: dict[str, str], stream: bool, timeout: int) -> requests.Response:
+    """GET with backoff on network errors, 429 and 5xx; other HTTP errors raise at once."""
+    for attempt in range(1, RETRIES + 1):
+        try:
+            resp = requests.get(url, params=params, stream=stream, timeout=timeout)
+            if resp.status_code in TRANSIENT_STATUS:
+                raise OpmApiError(f"GET {resp.url} -> {resp.status_code}: {resp.text[:300]}")
+            resp.raise_for_status()
+            return resp
+        except (requests.ConnectionError, requests.Timeout, OpmApiError) as exc:
+            if attempt == RETRIES:
+                raise
+            wait = 2 ** attempt
+            log(f"Warning: attempt {attempt} of {RETRIES} failed ({exc}); retrying in {wait}s")
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 # ---------------------------------------------------------------------------
-# Discovery (parallel probing)
+# Discovery
 # ---------------------------------------------------------------------------
 
-def probe_one(dataset: str, month: str, version: int) -> dict | None:
-    """Check if a file exists on OPM. Returns file info dict or None.
-
-    Raises requests.RequestException on network/timeout errors so the caller
-    can surface them rather than silently treating the month as missing.
-    """
-    url = build_url(dataset, month, version)
-    resp = requests.get(
-        url,
-        headers={"Range": "bytes=0-0"},
-        stream=True,
-        timeout=PROBE_TIMEOUT,
-    )
-    resp.close()
-    if resp.status_code in (200, 206):
-        # Reject soft-404 error pages served as HTML with a 200/206.
-        if "html" in resp.headers.get("Content-Type", "").lower():
-            return None
-        return {
-            "dataset": dataset,
-            "month": month,
-            "version": version,
-            "filename": f"{dataset}_{month}_{version}.txt",
-            "url": url,
-        }
-    return None
-
-
-def discover_files(datasets: list[str], months: list[str]) -> list[dict]:
-    """Probe the API in parallel to find all available files.
-
-    For each dataset-month, probes version 1 first, then higher versions
-    only if version 1 exists. This avoids wasting time on non-existent months.
-    """
+def discover_files(datasets: list[str], months: list[str], all_versions: bool) -> list[dict]:
+    """List each dataset's files on OPM and keep those in the month window."""
     found: list[dict] = []
-
-    # Phase 1: probe version 1 for all dataset-months in parallel
-    v1_tasks = [(d, m, 1) for d in datasets for m in months]
-
-    with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as pool:
-        v1_futures = {pool.submit(probe_one, d, m, v): (d, m) for d, m, v in v1_tasks}
-        has_v1: set[tuple[str, str]] = set()
-
-        probe_errors = 0
-        done = 0
-        total = len(v1_futures)
-        for fut in as_completed(v1_futures):
-            done += 1
-            try:
-                result = fut.result()
-            except requests.RequestException:
-                probe_errors += 1
-                result = None
-            if result:
-                found.append(result)
-                has_v1.add(v1_futures[fut])
-            print(f"\r  Phase 1: {done}/{total} probed, {len(found)} found", end="", flush=True)
-
-        print()
-
-        # Phase 2: for months that have v1, probe v2..MAX_VERSION
-        higher_tasks = [
-            (d, m, v)
-            for d, m in has_v1
-            for v in range(2, MAX_VERSION + 1)
-        ]
-        if higher_tasks:
-            h_futures = {pool.submit(probe_one, d, m, v): (d, m, v) for d, m, v in higher_tasks}
-            done = 0
-            total = len(h_futures)
-            for fut in as_completed(h_futures):
-                done += 1
-                try:
-                    result = fut.result()
-                except requests.RequestException:
-                    probe_errors += 1
-                    result = None
-                if result:
-                    found.append(result)
-                print(f"\r  Phase 2: {done}/{total} probed, {len(found)} total", end="", flush=True)
-            print()
-
-    if probe_errors:
-        print(f"  Warning: {probe_errors} probe(s) failed (network/timeout); some months may be missed.")
-
-    print(f"  Found {len(found)} files across {len(has_v1)} active months.")
-
-    # Sort by dataset, month desc, version desc
+    params = {} if all_versions else {"current": "true"}
+    for dataset in datasets:
+        files = get_with_retry(f"{API_BASE}/{dataset}", params, False, LIST_TIMEOUT).json()
+        for f in files:
+            month = f"{f['year']}{f['month']}"
+            if month not in months:
+                continue
+            found.append({
+                "dataset": dataset,
+                "month": month,
+                "version": f["version"],
+                "filename": f"{dataset}_{month}_{f['version']}.txt",
+                "url": f"{API_BASE}/{dataset}/{f['year']}/{f['month']}/{f['version']}/download",
+            })
+    print(f"  Found {len(found)} files.")
     found.sort(key=lambda x: (x["dataset"], x["month"], x["version"]), reverse=True)
     return found
 
@@ -201,30 +153,49 @@ def discover_files(datasets: list[str], months: list[str]) -> list[dict]:
 # Download & import
 # ---------------------------------------------------------------------------
 
+def parquet_to_txt(parquet_path: str, txt_path: str) -> None:
+    """Write the Parquet file as import.py's pipe-delimited TXT, a batch at a time.
+
+    Nulls become empty fields. Some tenure texts put words in double quotes, which COPY's CSV mode would read as
+    quoting, so they become single quotes; a value with the delimiter or a newline makes the writer raise.
+    """
+    source = pq.ParquetFile(parquet_path)
+    options = pacsv.WriteOptions(include_header=True, delimiter="|", quoting_style="none", quoting_header="none")
+    with pacsv.CSVWriter(txt_path, source.schema_arrow, write_options=options) as writer:
+        for batch in source.iter_batches(batch_size=100_000):
+            columns = [
+                pc.replace_substring(c, '"', "'") if pa.types.is_string(c.type) or pa.types.is_large_string(c.type) else c
+                for c in batch.columns
+            ]
+            writer.write_batch(pa.record_batch(columns, schema=batch.schema))
+
+
 def download_file(url: str, dest_path: str) -> bool:
-    """Stream-download a file. Returns True on success."""
+    """Stream-download a Parquet file and convert it to dest_path's TXT. Returns True on success."""
+    parquet_path = dest_path + ".parquet"
     tmp_path = dest_path + ".tmp"
     try:
-        resp = requests.get(url, stream=True, timeout=DOWNLOAD_TIMEOUT)
-        resp.raise_for_status()
-
+        resp = get_with_retry(url, {}, True, DOWNLOAD_TIMEOUT)
         downloaded = 0
-        with open(tmp_path, "wb") as f:
+        with open(parquet_path, "wb") as f:
             for chunk in resp.iter_content(chunk_size=1 << 20):
                 f.write(chunk)
                 downloaded += len(chunk)
-                mb = downloaded / (1 << 20)
-                print(f"\r    {mb:.1f} MB", end="", flush=True)
-
+                print(f"\r    {downloaded / (1 << 20):.1f} MB", end="", flush=True)
+        print(f"\r    {downloaded / (1 << 20):.1f} MB Parquet, converting ...          ")
+        parquet_to_txt(parquet_path, tmp_path)
         os.rename(tmp_path, dest_path)
-        print(f"\r    {downloaded / (1 << 20):.1f} MB -> {os.path.basename(dest_path)}          ")
+        print(f"    -> {os.path.basename(dest_path)}")
         return True
     except Exception as exc:
-        print(f"\n    Download failed: {exc}")
+        print(f"\n    Download failed: {url}: {exc}")
         for p in (tmp_path, dest_path):
             if os.path.exists(p):
                 os.remove(p)
         return False
+    finally:
+        if os.path.exists(parquet_path):
+            os.remove(parquet_path)
 
 
 def run_import(dataset: str, filepath: str) -> bool:
@@ -293,7 +264,7 @@ def main():
 
     # Discover available files on OPM
     log("Discovering available files ...")
-    available = discover_files(target_datasets, months)
+    available = discover_files(target_datasets, months, args.all_versions)
 
     if not available:
         log("No files found on OPM. Data may not be published yet.")

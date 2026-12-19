@@ -19,7 +19,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 # Python runtime for the OPM data-sync pipeline, executed inside this
 # container by a Coolify scheduled task: python3 scripts/download.py
-RUN apk add --no-cache python3 py3-psycopg2 py3-requests
+RUN apk add --no-cache python3 py3-psycopg2 py3-requests py3-pyarrow
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
