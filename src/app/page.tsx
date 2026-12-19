@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 86400; // prerendered at build, so a new container never starts with an empty stats cache
 
 import React from "react";
 import Link from "next/link";
