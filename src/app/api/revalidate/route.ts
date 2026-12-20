@@ -37,5 +37,6 @@ export async function POST(request: NextRequest) {
   revalidateTag("homepage-insights", { expire: 0 });
   revalidateTag("insights", { expire: 0 });
   revalidateTag("profiles", { expire: 0 });
+  revalidateTag("stories", { expire: 0 });
   return NextResponse.json({ revalidated: true });
 }

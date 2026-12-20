@@ -20,6 +20,7 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@ballmac": "https://ui.ballmac.com/r/{style}/{name}.json"
+    "@ballmac": "https://ui.ballmac.com/r/{style}/{name}.json",
+    "@avara-ui": "https://avaraui.com/r/{name}.json"
   }
 }

@@ -10,6 +10,11 @@ export function EmployeeBarList({ title, items, limit }: { title: string; items:
   return <BarList title={title} items={items} limit={limit} format={(v) => count.format(v)} />;
 }
 
+/** Counts in the order given (a ranking already made, such as by share of staff). */
+export function RankedCountBarList({ title, items }: { title: string; items: BarListItem[] }): React.JSX.Element {
+  return <BarList title={title} items={items} sort={false} format={(v) => count.format(v)} />;
+}
+
 export function PayBarList({ title, items }: { title: string; items: BarListItem[] }): React.JSX.Element {
   return <BarList title={title} items={items} sort={false} format={(v) => usd.format(v)} />;
 }

@@ -82,7 +82,7 @@ export const getFilterOptions = unstable_cache(
 
 export const getStats = unstable_cache(
   async () => {
-    const [emp, acc, sep, agencies, states, snapshot, payStats] =
+    const [emp, acc, sep, agencies, states, snapshot, payStats, imported] =
       await Promise.all([
         query<{ count: string }>("SELECT SUM(employee_count) as count FROM employment"),
         query<{ count: string }>("SELECT SUM(employee_count) as count FROM accessions"),
@@ -99,6 +99,7 @@ export const getStats = unstable_cache(
         query<{ avg_pay: string; median_pay: string }>(
           "SELECT ROUND(AVG(annualized_adjusted_basic_pay)) as avg_pay, ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY annualized_adjusted_basic_pay)) as median_pay FROM employment WHERE annualized_adjusted_basic_pay IS NOT NULL"
         ),
+        query<{ at: Date }>("SELECT MAX(imported_at) AS at FROM data_imports WHERE status = 'complete'"),
       ]);
     return {
       total_employment: Number(emp[0].count),
@@ -109,6 +110,8 @@ export const getStats = unstable_cache(
       latest_snapshot: String(snapshot[0].latest),
       avg_pay: Number(payStats[0].avg_pay),
       median_pay: Number(payStats[0].median_pay),
+      // When OPM's latest file was loaded: the sitemap's lastModified for data pages.
+      data_updated: new Date(imported[0].at).toISOString(),
     };
   },
   ["stats"],

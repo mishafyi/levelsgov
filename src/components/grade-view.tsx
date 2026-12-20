@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { FAQPage, WithContext } from "schema-dts";
+import { JsonLd, breadcrumbData } from "@/components/json-ld";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,14 +26,15 @@ function items(kind: ProfileKind, rows: Breakdown[]): { id: string; label: strin
 export function GradeView({ grade, actual, asOf }: { grade: string; actual: GradeProfile | null; asOf: string }): React.JSX.Element {
   const questions = gradeFaq(grade, actual, asOf);
   const columns = COLUMNS.map(locality);
-  const jsonLd = {
+  const jsonLd: WithContext<FAQPage> = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
   };
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd<FAQPage> data={jsonLd} />
+      <JsonLd data={breadcrumbData([["Home", ""], ["Pay", "/pay"], [`GS-${grade}`, `/pay/gs-${grade}`]])} />
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>

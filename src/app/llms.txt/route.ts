@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/markdown";
+import { STORIES } from "@/lib/stories";
 import { INDEX_COPY } from "@/lib/profile-text";
 import { PROFILE_KINDS, getProfileList } from "@/lib/profiles";
 import { titleCase } from "@/lib/format";
@@ -19,6 +20,8 @@ export async function GET(): Promise<Response> {
     "",
     `- [AI exposure of federal occupations](${SITE}/ai-exposure.md): every occupation's AI score, the share of its tasks people already use Claude for (Anthropic Economic Index), and robot exposure`,
     ...PROFILE_KINDS.map((k) => `- [${INDEX_COPY[k].title}](${SITE}/${k}.md): ${INDEX_COPY[k].description}`),
+    `- [Federal vs private pay, job by job](${SITE}/pay/federal-vs-private.md): each federal job's median pay beside BLS's private-sector median for the matching occupation`,
+    ...STORIES.map((s) => `- [${s.title}](${SITE}/stories/${s.slug}.md): ${s.description}`),
     `- [2026 GS pay by grade, step and locality](${SITE}/pay.md): every grade's official pay in all 58 locality areas, beside what people at that grade are actually paid; GS-1 to GS-15 at ${SITE}/pay/gs-1.md to ${SITE}/pay/gs-15.md`,
     "",
     ...PROFILE_KINDS.flatMap((k, i) => [

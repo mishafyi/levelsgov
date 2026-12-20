@@ -5,7 +5,9 @@ import { formatNumber, formatPay, titleCase } from "@/lib/format";
 import { profileSlug, type Breakdown, type GradeProfile, type Profile, type ProfileKind, type ProfileListItem } from "@/lib/profiles";
 import { gradeFaq, gradeHeading, gradeSummary, locality } from "@/lib/grade-text";
 import { GRADES, GS, localitiesByPay } from "@/lib/gs-pay";
-import { aiExposureText, anthropic, profileFaq, profileHeading, profileSummary, scores } from "@/lib/profile-text";
+import { aiExposureText, anthropic, privatePayText, profileFaq, profileHeading, profileSummary, scores } from "@/lib/profile-text";
+import { gapWords, privatePaySource, type PayComparison } from "@/lib/private-pay";
+import { STORIES, type Story, type StoryBlock } from "@/lib/stories";
 
 export const SITE = "https://levelsgov.com";
 const TYPE = "text/markdown; charset=utf-8";
@@ -56,6 +58,7 @@ function breakdownTable(kind: ProfileKind, rows: Breakdown[], column: string): s
 export function profileMarkdown(p: Profile, asOf: string): string {
   const faq = profileFaq(p, asOf);
   const ai = aiExposureText(p);
+  const vsPrivate = privatePayText(p);
   const grades = p.byGrade.length
     ? [
         markdownTable(
@@ -74,6 +77,7 @@ export function profileMarkdown(p: Profile, asOf: string): string {
     ...section("Largest occupations", breakdownTable("jobs", p.topJobs, "Occupation")),
     ...section("States with the most", breakdownTable("states", p.topStates, "State")),
     ...section("AI exposure", ai ? [ai] : []),
+    ...section("Federal vs private pay", vsPrivate ? [`${vsPrivate} ${privatePaySource()} All jobs: ${SITE}/pay/federal-vs-private.md`] : []),
     ...section("Questions", faq.flatMap((x) => [`**${x.q}** ${x.a}`, ""])),
     `Data: OPM Federal Workforce Data, ${asOf}. Page: ${SITE}/${p.kind}/${p.slug}. CSV: ${SITE}/api/profiles/${p.kind}/${encodeURIComponent(p.code)}`,
     "",
@@ -221,6 +225,100 @@ export function gradeMarkdown(grade: string, actual: GradeProfile | null, asOf: 
     "",
     ...section("Questions", faq.flatMap((x) => [`**${x.q}** ${x.a}`, ""])),
     `Sources: OPM's ${GS.year} General Schedule salary tables (${GS.source}); actual pay and headcount from OPM Federal Workforce Data, ${asOf}. Page: ${SITE}/pay/gs-${grade}`,
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function federalVsPrivateMarkdown(rows: PayComparison[], asOf: string): string {
+  const higher = rows.filter((r) => r.gap > 0).length;
+  return [
+    "# Federal vs private pay, job by job",
+    "",
+    `${rows.length} federal occupation series compared with the private-sector occupation they match: federal median pay is higher in ${higher} and lower in ${rows.length - higher}.`,
+    "",
+    markdownTable(
+      [
+        ["Federal job", "Employees", "Federal median", "Private median", "Private occupation", "Federal pays"],
+        ...rows.map((r) => [
+          `[${titleCase(r.name)} (${r.code})](${SITE}/jobs/${r.slug}.md)`,
+          formatNumber(r.employees),
+          formatPay(r.federal),
+          formatPay(r.median),
+          r.socTitle ? `${r.socTitle} (${r.soc})` : r.soc,
+          gapWords(r.gap).replace(" than", "").replace(" as", ""),
+        ]),
+      ],
+      { align: ["l", "r", "r", "r", "l", "r"] }
+    ),
+    "",
+    `Federal pay: OPM Federal Workforce Data, ${asOf}, median annualized adjusted basic pay. Matching: the EEOC's federal occupation to SOC crosswalk; series matched only to a group of occupations or a catch-all ("All Other"), and student trainee series, are left out. Experience and location aren't matched: the federal median covers every grade and locality pay area, the private one the whole private workforce in that occupation. ${privatePaySource()}`,
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+function storyBlockMarkdown(b: StoryBlock): string[] {
+  switch (b.type) {
+    case "text":
+      return [b.text, ""];
+    case "stats":
+      return [...b.items.map((s) => `- **${s.label}:** ${s.value}`), ""];
+    case "bars":
+      return section(b.title, [
+        markdownTable(
+          [
+            ["Name", b.unit === "pay" ? "Median pay" : "People", "Note"],
+            ...b.rows.map((r) => [
+              r.href ? `[${r.label}](${SITE}${r.href}.md)` : r.label,
+              b.unit === "pay" ? formatPay(r.value) : formatNumber(r.value),
+              r.hint,
+            ]),
+          ],
+          { align: ["l", "r", "l"] }
+        ),
+      ]);
+    case "monthly":
+      return section(b.title, [
+        markdownTable(
+          [
+            ["Month", "Hires", "Departures", "Net"],
+            ...b.rows.map((r) => [r.month.slice(0, 4) + "-" + r.month.slice(4, 6), formatNumber(r.hires), formatNumber(r.departures), formatNumber(r.hires - r.departures)]),
+          ],
+          { align: ["l", "r", "r", "r"] }
+        ),
+      ]);
+    case "table":
+      return section(b.title, [markdownTable([b.columns, ...b.rows], { align: ["l", ...b.columns.slice(1).map((): "r" => "r")] })]);
+  }
+}
+
+export function storyMarkdown(story: Story, asOf: string): string {
+  return [
+    `# ${story.title}`,
+    "",
+    ...story.blocks.flatMap(storyBlockMarkdown),
+    `Data: OPM Federal Workforce Data, through ${asOf}. Page: ${SITE}/stories/${story.slug}`,
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function storiesIndexMarkdown(): string {
+  return [
+    "# Federal workforce data stories",
+    "",
+    "What OPM's numbers say about federal hiring, departures, layoffs and pay, rewritten when OPM publishes a new month.",
+    "",
+    ...STORIES.map((s) => `- [${s.title}](${SITE}/stories/${s.slug}.md): ${s.description}`),
+    `- [Federal vs private pay, job by job](${SITE}/pay/federal-vs-private.md)`,
+    `- [AI exposure of every federal job](${SITE}/ai-exposure.md)`,
     "",
     "---",
     FOOTER,

@@ -7,8 +7,8 @@ import {
   type OccupationData,
   type AgeExposure,
 } from "@/components/ai-exposure-treemap";
-import aiScores from "../../data/ai-exposure-scores.json";
-import anthropicScores from "../../data/anthropic-exposure.json";
+import aiScores from "@/data/ai-exposure-scores.json";
+import anthropicScores from "@/data/anthropic-exposure.json";
 
 export const metadata: Metadata = {
   title: "AI Exposure — Federal Workforce",

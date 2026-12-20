@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { NewsArticle, WithContext } from "schema-dts";
+import { JsonLd } from "@/components/json-ld";
 import type { ComponentPropsWithoutRef, JSX } from "react";
 import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -123,7 +125,7 @@ export default async function InsightArticlePage({
   const dateLabel = formatPublishedDate(post.published_at);
   const articleUrl = `${SITE_URL}/insights/${post.slug}`;
 
-  const jsonLd = {
+  const jsonLd: WithContext<NewsArticle> = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: post.title,
@@ -142,10 +144,7 @@ export default async function InsightArticlePage({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd<NewsArticle> data={jsonLd} />
       <header className="mb-8 border-b border-border pb-6">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {post.title}

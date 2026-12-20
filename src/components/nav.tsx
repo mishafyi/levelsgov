@@ -15,6 +15,7 @@ import {
 const links = [
   { href: "/jobs", label: "Jobs" },
   { href: "/pay", label: "Pay" },
+  { href: "/stories", label: "Stories" },
   { href: "/agencies", label: "Agencies" },
   { href: "/states", label: "States" },
   { href: "/employment", label: "Employment" },

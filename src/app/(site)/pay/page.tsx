@@ -20,7 +20,11 @@ export default function PayPage(): React.JSX.Element {
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{GS.year} GS pay calculator</h1>
       <p className="mt-3 max-w-3xl text-muted-foreground">
         General Schedule pay for {GS.year}: the base table plus locality pay in {GS.localities.length} areas, from OPM&apos;s
-        salary tables. Pick an area, a grade and a step.
+        salary tables. Pick an area, a grade and a step, or see{" "}
+        <Link href="/pay/federal-vs-private" className="underline">
+          how federal pay compares with the private sector
+        </Link>
+        , job by job.
       </p>
       <div className="mt-6">
         <GsCalculator />

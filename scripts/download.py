@@ -8,7 +8,7 @@ DuckDB.
   only its newest month is loaded, and it replaces the table.
 
 Files already loaded (by name, which carries OPM's version) are skipped. After a load the app's caches are
-revalidated.
+revalidated and the sitemap's URLs go to IndexNow (Bing, Yandex, Seznam, Naver, Yep), since every data page changed.
 
 Usage:
     python3 scripts/download.py                       # daily sync (last 3 months)
@@ -23,10 +23,13 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 
 import psycopg2
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 API_BASE = "https://data.opm.gov/api/v1/files"
 DATASETS = ["employment", "accessions", "separations"]
@@ -36,10 +39,17 @@ EXTENSION_DIRECTORY = os.environ.get("DUCKDB_EXTENSION_DIRECTORY", "/opt/duckdb-
 LIST_TIMEOUT = 30
 RETRIES = 4
 TRANSIENT_STATUS = {429, 500, 502, 503, 504}
+SITE = "https://levelsgov.com"
+# IndexNow's key is public by design: the same value is served at SITE/<key>.txt (public/<key>.txt).
+INDEXNOW_KEY = "0ab949f6090ee4ddd335822bd3879741"
 
 
 class OpmApiError(Exception):
     """OPM's API kept answering with a transient error; carries the request and the last response."""
+
+
+class IndexNowError(Exception):
+    """IndexNow refused the URL list; carries its status and answer."""
 
 
 class LoadError(Exception):
@@ -204,6 +214,22 @@ def revalidate_cache() -> None:
         log(f"Warning: cache revalidation at {url} answered {resp.status_code}: {resp.text[:200]}")
 
 
+def submit_indexnow() -> int:
+    """Send every sitemap URL to IndexNow, which shares them with Bing, Yandex, Seznam, Naver and Yep."""
+    http = requests.Session()
+    # urllib3 logs a warning on each retry.
+    http.mount("https://", HTTPAdapter(max_retries=Retry(total=RETRIES, backoff_factor=2, status_forcelist=(500, 502, 503, 504), allowed_methods=None)))
+    sitemap = http.get(f"{SITE}/sitemap.xml", timeout=LIST_TIMEOUT)
+    sitemap.raise_for_status()
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = [loc.text for loc in ET.fromstring(sitemap.content).findall("s:url/s:loc", ns) if loc.text]
+    body = {"host": urllib.parse.urlsplit(SITE).hostname, "key": INDEXNOW_KEY, "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt", "urlList": urls[:10000]}
+    resp = http.post("https://api.indexnow.org/indexnow", json=body, timeout=LIST_TIMEOUT)
+    if resp.status_code not in (200, 202):
+        raise IndexNowError(f"POST https://api.indexnow.org/indexnow ({len(urls)} URLs) -> {resp.status_code}: {resp.text[:300]}")
+    return len(urls)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Daily OPM data sync: list, then load with DuckDB.")
     parser.add_argument("--dry-run", action="store_true", help="Show what would be loaded.")
@@ -241,8 +267,15 @@ def main() -> None:
             log(f"  FAILED: {exc}")
             failed += 1
     revalidate_cache()
+    index_failed = False
+    if failed < len(to_load):
+        try:
+            log(f"IndexNow: {submit_indexnow()} URLs submitted.")
+        except (IndexNowError, requests.RequestException, ET.ParseError) as exc:
+            log(f"IndexNow FAILED: {exc}")
+            index_failed = True
     log(f"Done: {len(to_load) - failed} loaded, {failed} failed ({time.time() - t0:.0f}s).")
-    if failed:
+    if failed or index_failed:
         sys.exit(1)
 
 

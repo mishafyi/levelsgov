@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { Dataset, FAQPage, WithContext } from "schema-dts";
+import { JsonLd, breadcrumbData } from "@/components/json-ld";
+import { SITE } from "@/lib/markdown";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,9 +14,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { EmployeeBarList, PayBarList } from "@/components/bar-lists";
+import { EmbedDialog } from "@/components/embed-dialog";
 import { profileSlug, type Breakdown, type Profile, type ProfileKind } from "@/lib/profiles";
 import { formatNumber, formatPay, titleCase } from "@/lib/format";
-import { aiExposureText, profileFaq, profileHeading, profileSummary } from "@/lib/profile-text";
+import { privatePaySource } from "@/lib/private-pay";
+import { aiExposureText, privatePayText, profileFaq, profileHeading, profileSummary } from "@/lib/profile-text";
 
 const KIND_LABEL: Record<ProfileKind, { index: string; filter: string }> = {
   jobs: { index: "Jobs", filter: "occupational_series_code" },
@@ -43,16 +48,41 @@ export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: stri
   const label = KIND_LABEL[p.kind];
   const questions = profileFaq(p, asOf);
   const aiText = aiExposureText(p);
+  const vsPrivate = privatePayText(p);
   const zgt = p.kind === "jobs" && ZGT_GROUPS.includes(p.code.slice(0, 2));
-  const jsonLd = {
+  const jsonLd: WithContext<FAQPage> = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
   };
 
+  const month = (yyyymm: string): string => `${yyyymm.slice(0, 4)}-${yyyymm.slice(4, 6)}`;
+  // For Google Dataset Search: the page's figures as a dataset, with its CSV and Markdown as downloads.
+  const dataset: WithContext<Dataset> = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `${profileHeading(p)}, ${asOf}`,
+    description: profileSummary(p, asOf),
+    url: `${SITE}/${p.kind}/${p.slug}`,
+    creator: { "@type": "Organization", name: "U.S. Office of Personnel Management", url: "https://www.opm.gov" },
+    publisher: { "@type": "Organization", name: "LevelsGov", url: SITE },
+    license: "https://www.usa.gov/government-works",
+    isAccessibleForFree: true,
+    isBasedOn: "https://data.opm.gov",
+    temporalCoverage: `${month(p.flowFrom)}/${month(p.flowTo)}`,
+    spatialCoverage: p.kind === "states" ? `${title}, United States` : "United States",
+    variableMeasured: ["Employees", "Median annual pay", "Hires", "Departures"],
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE}/api/profiles/${p.kind}/${encodeURIComponent(p.code)}` },
+      { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: `${SITE}/${p.kind}/${p.slug}.md` },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd<FAQPage> data={jsonLd} />
+      <JsonLd<Dataset> data={dataset} />
+      <JsonLd data={breadcrumbData([["Home", ""], [label.index, `/${p.kind}`], [title, `/${p.kind}/${p.slug}`]])} />
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -120,6 +150,18 @@ export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: stri
         </section>
       )}
 
+      {vsPrivate && (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold">Federal vs private pay</h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            {vsPrivate}{" "}
+            <Link href="/pay/federal-vs-private" className="underline">
+              Every job, compared
+            </Link>
+          </p>
+        </section>
+      )}
+
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Questions</h2>
         <Accordion type="single" collapsible className="mt-2">
@@ -141,6 +183,7 @@ export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: stri
             Download CSV
           </a>
         </Button>
+        <EmbedDialog path={`/${p.kind}/${p.slug}`} title={`${title}: federal pay (LevelsGov)`} height={p.kind === "states" ? 520 : 600} />
         {zgt && (
           <Button asChild variant="outline">
             <a href={`https://zerogtalent.com/jobs?q=${encodeURIComponent(title)}`}>
@@ -152,6 +195,7 @@ export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: stri
       <p className="mt-6 text-xs text-muted-foreground">
         Source: OPM Federal Workforce Data, {asOf}; hires and departures {p.flowFrom.slice(4)}/{p.flowFrom.slice(0, 4)} to{" "}
         {p.flowTo.slice(4)}/{p.flowTo.slice(0, 4)}. Pay is annualized adjusted basic pay; OPM withholds it for some agencies.
+        {vsPrivate && ` ${privatePaySource()}`}
       </p>
     </div>
   );

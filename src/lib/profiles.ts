@@ -16,7 +16,7 @@ const COLUMNS: Record<ProfileKind, { code: string; name: string; minEmployees: n
   states: { code: "duty_station_state_abbreviation", name: "duty_station_state", minEmployees: 1 },
 };
 
-const EXCLUDED_NAMES = "('', 'INVALID', 'REDACTED', 'NO DATA REPORTED')";
+export const EXCLUDED_NAMES = "('', 'INVALID', 'REDACTED', 'NO DATA REPORTED')";
 
 export interface ProfileListItem {
   code: string;

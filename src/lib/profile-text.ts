@@ -2,6 +2,7 @@ import { formatNumber, formatPay, titleCase } from "@/lib/format";
 import type { Profile, ProfileKind } from "@/lib/profiles";
 import aiScores from "@/data/ai-exposure-scores.json";
 import anthropicScores from "@/data/anthropic-exposure.json";
+import { PRIVATE_PAY, gapWords, payGap, privatePayFor, socLabel } from "@/lib/private-pay";
 
 // The words a profile page and its Markdown version share, so the two never disagree.
 
@@ -27,6 +28,7 @@ export function profileFaq(p: Profile, asOf: string): { q: string; a: string }[]
   const who =
     p.kind === "jobs" ? `federal ${title} employees` : p.kind === "agencies" ? `people at the ${title}` : `federal employees in ${title}`;
   const top = (p.kind === "agencies" ? p.topJobs : p.topAgencies).slice(0, 3).map((x) => titleCase(x.name));
+  const vsPrivate = privatePayText(p);
   const topQ =
     p.kind === "jobs"
       ? `Which agencies employ the most ${title} staff?`
@@ -40,7 +42,15 @@ export function profileFaq(p: Profile, asOf: string): { q: string; a: string }[]
       a: `${formatNumber(p.employees)} as of ${asOf}, with ${formatNumber(p.hires12)} hired and ${formatNumber(p.departures12)} leaving over the latest twelve months of data.`,
     },
     ...(top.length ? [{ q: topQ, a: `${top.join(", ")}.` }] : []),
+    ...(vsPrivate ? [{ q: `Do federal ${title} employees earn more than the private sector?`, a: vsPrivate }] : []),
   ];
+}
+
+/** A job's federal median beside BLS's private-sector median for the matching occupation, or null. */
+export function privatePayText(p: Profile): string | null {
+  const priv = p.kind === "jobs" ? privatePayFor(p.code) : null;
+  if (!priv || p.medianPay == null) return null;
+  return `The federal median of ${formatPay(p.medianPay)} is ${gapWords(payGap(p.medianPay, priv.median))} the private sector's ${formatPay(priv.median)} for ${socLabel(priv)}, in BLS's May ${PRIVATE_PAY.year} estimates.`;
 }
 
 /** The page's opening sentences: who, how many, what they're paid, who joined and left. */
