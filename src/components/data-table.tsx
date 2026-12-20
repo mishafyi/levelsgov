@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { useIsMobile } from "@/lib/use-is-mobile";
 import {
   AnimatedTable,
   type ColumnDef,
@@ -272,28 +274,31 @@ export function DataTable({
   dataset,
   filters,
 }: DataTableProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [data, setData] = useState<Row[]>(initialData);
   const [total, setTotal] = useState(initialTotal);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [prevInitialData, setPrevInitialData] = useState(initialData);
-  const [visibleColumns, setVisibleColumns] = useState<string[]>(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 640) {
-      return DEFAULT_VISIBLE_MOBILE;
-    }
-    return DEFAULT_VISIBLE_DESKTOP;
-  });
+  // The server renders desktop columns; phones switch after hydration (useIsMobile's server snapshot is false),
+  // until the reader picks columns themselves.
+  const isMobile = useIsMobile();
+  const [chosenColumns, setChosenColumns] = useState<string[] | null>(null);
+  const visibleColumns = chosenColumns ?? (isMobile ? DEFAULT_VISIBLE_MOBILE : DEFAULT_VISIBLE_DESKTOP);
 
   // Track whether we've made a client-side navigation
   const isInitialRender = useRef(true);
   const prevParamsStr = useRef(searchParams.toString());
 
-  const page = Number(searchParams.get("page") || "1");
-  const pageSize = Number(searchParams.get("pageSize") || "50");
-  const sortColumn = searchParams.get("sort") || undefined;
-  const sortDir = (searchParams.get("sortDir") as SortDirection) || undefined;
+  const [paging, setPaging] = useQueryStates({
+    page: parseAsInteger.withDefault(1),
+    pageSize: parseAsInteger.withDefault(50),
+    sort: parseAsString,
+    sortDir: parseAsStringLiteral(["asc", "desc"] as const),
+  });
+  const { page, pageSize } = paging;
+  const sortColumn = paging.sort ?? undefined;
+  const sortDir = paging.sortDir ?? undefined;
 
   // When searchParams change (after initial render), fetch client-side
   useEffect(() => {
@@ -344,39 +349,15 @@ export function DataTable({
     setTotal(initialTotal);
   }
 
-  const handlePageChange = useCallback(
-    (newPage: number) => {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("page", String(newPage));
-      router.replace(`?${params.toString()}`, { scroll: false });
-    },
-    [router, searchParams]
-  );
+  const handlePageChange = useCallback((newPage: number) => void setPaging({ page: newPage }), [setPaging]);
 
-  const handlePageSizeChange = useCallback(
-    (newSize: number) => {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("pageSize", String(newSize));
-      params.delete("page");
-      router.replace(`?${params.toString()}`, { scroll: false });
-    },
-    [router, searchParams]
-  );
+  const handlePageSizeChange = useCallback((newSize: number) => void setPaging({ pageSize: newSize, page: null }), [setPaging]);
 
+  // A new sort starts again at the first page.
   const handleSort = useCallback(
-    (columnId: string, direction: SortDirection) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (direction) {
-        params.set("sort", columnId);
-        params.set("sortDir", direction);
-      } else {
-        params.delete("sort");
-        params.delete("sortDir");
-      }
-      params.delete("page");
-      router.replace(`?${params.toString()}`, { scroll: false });
-    },
-    [router, searchParams]
+    (columnId: string, direction: SortDirection) =>
+      void setPaging(direction ? { sort: columnId, sortDir: direction, page: null } : { sort: null, sortDir: null, page: null }),
+    [setPaging]
   );
 
   // Add dataset-specific columns
@@ -420,7 +401,7 @@ export function DataTable({
         renderExpandedRow={(row) => <ExpandedRowContent row={row} />}
         columnVisibility
         visibleColumns={visibleColumns}
-        onVisibleColumnsChange={setVisibleColumns}
+        onVisibleColumnsChange={setChosenColumns}
         emptyMessage={
           Object.keys(filters).length > 0
             ? "No records match the current filters. Try removing some filters."

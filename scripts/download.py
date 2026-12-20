@@ -38,14 +38,10 @@ DUCKDB_TYPE = {"integer": "INTEGER", "bigint": "BIGINT", "numeric": "DOUBLE", "d
 EXTENSION_DIRECTORY = os.environ.get("DUCKDB_EXTENSION_DIRECTORY", "/opt/duckdb-extensions")
 LIST_TIMEOUT = 30
 RETRIES = 4
-TRANSIENT_STATUS = {429, 500, 502, 503, 504}
+TRANSIENT_STATUSES = (429, 500, 502, 503, 504)
 SITE = "https://levelsgov.com"
 # IndexNow's key is public by design: the same value is served at SITE/<key>.txt (public/<key>.txt).
 INDEXNOW_KEY = "0ab949f6090ee4ddd335822bd3879741"
-
-
-class OpmApiError(Exception):
-    """OPM's API kept answering with a transient error; carries the request and the last response."""
 
 
 class IndexNowError(Exception):
@@ -65,22 +61,18 @@ def get_connection() -> "psycopg2.extensions.connection":
     return psycopg2.connect(dsn) if dsn else psycopg2.connect(port=5433, dbname="fedwork")
 
 
-def get_with_retry(url: str, params: dict[str, str], timeout: int) -> requests.Response:
-    """GET with backoff on network errors, 429 and 5xx; other HTTP errors raise at once."""
-    for attempt in range(1, RETRIES + 1):
-        try:
-            resp = requests.get(url, params=params, timeout=timeout)
-            if resp.status_code in TRANSIENT_STATUS:
-                raise OpmApiError(f"GET {resp.url} -> {resp.status_code}: {resp.text[:300]}")
-            resp.raise_for_status()
-            return resp
-        except (requests.ConnectionError, requests.Timeout, OpmApiError) as exc:
-            if attempt == RETRIES:
-                raise
-            wait = 2**attempt
-            log(f"Warning: attempt {attempt} of {RETRIES} failed ({exc}); retrying in {wait}s")
-            time.sleep(wait)
-    raise AssertionError("unreachable")
+def http_session(retry_statuses: tuple[int, ...]) -> requests.Session:
+    """A session that retries network errors and the given statuses with backoff; urllib3 logs a warning per retry."""
+    s = requests.Session()
+    s.mount("https://", HTTPAdapter(max_retries=Retry(total=RETRIES, backoff_factor=2, status_forcelist=retry_statuses, allowed_methods=None)))
+    return s
+
+
+def opm_get(url: str, params: dict[str, str], timeout: int) -> requests.Response:
+    """GET from OPM's API; transient failures are retried, then the last error is raised with its URL."""
+    resp = http_session(TRANSIENT_STATUSES).get(url, params=params, timeout=timeout)
+    resp.raise_for_status()
+    return resp
 
 
 def generate_months(count: int) -> list[str]:
@@ -97,7 +89,7 @@ def discover_files(datasets: list[str], months: list[str]) -> list[dict]:
     """Each dataset's current file per month in the window, newest month first."""
     found: list[dict] = []
     for dataset in datasets:
-        for f in get_with_retry(f"{API_BASE}/{dataset}", {"current": "true"}, LIST_TIMEOUT).json():
+        for f in opm_get(f"{API_BASE}/{dataset}", {"current": "true"}, LIST_TIMEOUT).json():
             month = f"{f['year']}{f['month']}"
             if month in months:
                 found.append({
@@ -216,9 +208,8 @@ def revalidate_cache() -> None:
 
 def submit_indexnow() -> int:
     """Send every sitemap URL to IndexNow, which shares them with Bing, Yandex, Seznam, Naver and Yep."""
-    http = requests.Session()
-    # urllib3 logs a warning on each retry.
-    http.mount("https://", HTTPAdapter(max_retries=Retry(total=RETRIES, backoff_factor=2, status_forcelist=(500, 502, 503, 504), allowed_methods=None)))
+    # No retry on 429: IndexNow means "too many requests, potential spam".
+    http = http_session((500, 502, 503, 504))
     sitemap = http.get(f"{SITE}/sitemap.xml", timeout=LIST_TIMEOUT)
     sitemap.raise_for_status()
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

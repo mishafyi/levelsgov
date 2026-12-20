@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { parseAsString, useQueryStates } from "nuqs";
 import { Filter, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -270,44 +270,27 @@ function FilterControls({
   );
 }
 
-function useFilterState() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+// The filters, plus page, which a filter change resets.
+const FILTER_PARSERS: Record<string, typeof parseAsString> = Object.fromEntries([...FILTER_KEYS, "page"].map((k) => [k, parseAsString]));
 
-  const values = useMemo(() => {
-    const v: Record<string, string> = {};
-    for (const key of FILTER_KEYS) {
-      const val = searchParams.get(key);
-      if (val) v[key] = val;
-    }
-    return v;
-  }, [searchParams]);
-
-  const activeCount = Object.values(values).filter(Boolean).length;
-
-  const onFilterChange = useCallback(
-    (key: string, value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-      params.delete("page");
-      router.replace(`?${params.toString()}`, { scroll: false });
-    },
-    [router, searchParams]
+function useFilterState(): {
+  values: Record<string, string>;
+  activeCount: number;
+  onFilterChange: (key: string, value: string) => void;
+  onClearAll: () => void;
+} {
+  const [query, setQuery] = useQueryStates(FILTER_PARSERS);
+  const values = useMemo(
+    () => Object.fromEntries(FILTER_KEYS.flatMap((k) => (query[k] ? [[k, query[k]]] : []))),
+    [query]
   );
-
-  const onClearAll = useCallback(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    for (const key of FILTER_KEYS) {
-      params.delete(key);
-    }
-    params.delete("page");
-    router.replace(`?${params.toString()}`, { scroll: false });
-  }, [router, searchParams]);
-
+  const activeCount = Object.keys(values).length;
+  // A new filter starts again at the first page.
+  const onFilterChange = useCallback((key: string, value: string) => void setQuery({ [key]: value || null, page: null }), [setQuery]);
+  const onClearAll = useCallback(
+    () => void setQuery({ ...Object.fromEntries(FILTER_KEYS.map((k) => [k, null])), page: null }),
+    [setQuery]
+  );
   return { values, activeCount, onFilterChange, onClearAll };
 }
 

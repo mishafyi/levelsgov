@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 
@@ -13,7 +14,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }):
         Skip to content
       </a>
       <Nav />
-      <main id="main">{children}</main>
+      <main id="main">
+        {/* URL query state for the data browsers' filters, paging and sorting; updates re-render on the server. */}
+        <NuqsAdapter defaultOptions={{ shallow: false, scroll: false }}>{children}</NuqsAdapter>
+      </main>
       <Footer />
       <Script src="https://analytics.myclaudeapp.com/script.js" data-website-id="1d43e72b-cb87-4eb9-bb27-a57432c6b40d" strategy="afterInteractive" />
       <Script src="https://myclaudeapp.com/consent/consent.js" data-ga="G-SSLGF223V9" strategy="afterInteractive" />

@@ -1,16 +1,16 @@
 /**
- * PocketBase-backed post comments.
+ * PocketBase-backed post comments, through the official SDK.
  *
- * Reads are anonymous — the collection's list/view rules expose only
- * `approved = true` records, so moderation is enforced by the API, not the
- * app. Writes go through the server (the collection has no public create
- * rule): `createComment` authenticates as the PB superuser and inserts with
- * `approved: false`, and a human approves in the PB admin UI — the same place
- * the draft-review queue lives.
+ * Reads are anonymous: the collection's list/view rules expose only `approved = true` records, so moderation is
+ * enforced by the API, not the app. Writes go through the server (the collection has no public create rule):
+ * `createComment` signs in as the PB superuser and inserts with `approved: false`, and a human approves in the PB
+ * admin UI, where the draft-review queue lives.
  */
-import { pbBase } from "@/lib/pb";
+import type PocketBase from "pocketbase";
+import { PocketBaseConfigError, cachedFetch, pbClient } from "@/lib/pb";
 
 const COMMENTS_REVALIDATE_SECONDS = 300;
+const WRITE_TIMEOUT_MS = 15_000;
 
 export interface CommentItem {
   id: string;
@@ -27,51 +27,34 @@ interface PbCommentRecord {
 }
 
 /** Approved comments for a post, oldest first. */
-export async function getApprovedComments(
-  slug: string,
-  limit: number
-): Promise<CommentItem[]> {
-  const filter = encodeURIComponent(`post_slug = "${slug}"`);
-  const fields = "id,author,body,created_at";
-  const res = await fetch(
-    `${pbBase()}/api/collections/comments/records?perPage=${limit}&sort=created_at&filter=${filter}&fields=${fields}`,
-    { next: { revalidate: COMMENTS_REVALIDATE_SECONDS, tags: ["comments"] } }
-  );
-  if (!res.ok) {
-    throw new Error(`PocketBase comments read failed: HTTP ${res.status} for ${slug}`);
-  }
-  const data = (await res.json()) as { items: PbCommentRecord[] };
-  return data.items.map((r) => ({
-    id: r.id,
-    author: r.author,
-    body: r.body,
-    created_at: r.created_at.replace(" ", "T"),
-  }));
+export async function getApprovedComments(slug: string, limit: number): Promise<CommentItem[]> {
+  const pb = pbClient();
+  const list = await pb.collection("comments").getList<PbCommentRecord>(1, limit, {
+    filter: pb.filter("post_slug = {:slug}", { slug }),
+    sort: "created_at",
+    fields: "id,author,body,created_at",
+    fetch: cachedFetch(COMMENTS_REVALIDATE_SECONDS, ["comments"]),
+  });
+  return list.items.map((r) => ({ id: r.id, author: r.author, body: r.body, created_at: r.created_at.replace(" ", "T") }));
 }
 
-let cachedToken: string | null = null;
+// One signed-in client per server process; the SDK refreshes its token before it expires.
+let writer: PocketBase | null = null;
 
-async function authenticate(): Promise<string> {
+async function superuser(): Promise<PocketBase> {
+  if (writer?.authStore.isValid) return writer;
   const email = process.env.POCKETBASE_ADMIN_EMAIL;
   const password = process.env.POCKETBASE_ADMIN_PASSWORD;
   if (!email || !password) {
-    throw new Error("POCKETBASE_ADMIN_EMAIL / POCKETBASE_ADMIN_PASSWORD not set");
+    throw new PocketBaseConfigError("POCKETBASE_ADMIN_EMAIL / POCKETBASE_ADMIN_PASSWORD not set");
   }
-  const res = await fetch(`${pbBase()}/api/collections/_superusers/auth-with-password`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ identity: email, password }),
-    signal: AbortSignal.timeout(15_000),
+  const pb = pbClient();
+  await pb.collection("_superusers").authWithPassword(email, password, {
+    autoRefreshThreshold: 30 * 60,
+    signal: AbortSignal.timeout(WRITE_TIMEOUT_MS),
   });
-  if (!res.ok) {
-    throw new Error(`PocketBase auth failed: HTTP ${res.status}`);
-  }
-  const data = (await res.json()) as { token?: string };
-  if (!data.token) {
-    throw new Error("PocketBase auth response missing token");
-  }
-  cachedToken = data.token;
-  return data.token;
+  writer = pb;
+  return pb;
 }
 
 export interface CreateCommentInput {
@@ -80,33 +63,11 @@ export interface CreateCommentInput {
   body: string;
 }
 
-/** Insert a comment as unapproved (moderation-first). One re-auth on 401. */
+/** Insert a comment as unapproved (moderation first). */
 export async function createComment(input: CreateCommentInput): Promise<void> {
-  const attempt = (token: string): Promise<Response> =>
-    fetch(`${pbBase()}/api/collections/comments/records`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        post_slug: input.post_slug,
-        author: input.author,
-        body: input.body,
-        approved: false,
-        created_at: new Date().toISOString(),
-      }),
-      signal: AbortSignal.timeout(15_000),
-    });
-  let res = await attempt(cachedToken ?? (await authenticate()));
-  if (res.status === 401) {
-    res = await attempt(await authenticate());
-  }
-  if (!res.ok) {
-    const detail = await res
-      .text()
-      .then((t) => t.slice(0, 300))
-      .catch(() => "");
-    throw new Error(`PocketBase comment insert failed: HTTP ${res.status} ${detail}`);
-  }
+  const pb = await superuser();
+  await pb.collection("comments").create(
+    { post_slug: input.post_slug, author: input.author, body: input.body, approved: false, created_at: new Date().toISOString() },
+    { signal: AbortSignal.timeout(WRITE_TIMEOUT_MS) }
+  );
 }

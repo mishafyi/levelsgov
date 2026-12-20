@@ -11,7 +11,7 @@ Usage: python3 scripts/anthropic_exposure.py <eeoc.html> <job_exposure.csv> <rob
 """
 
 import csv
-import html
+from html.parser import HTMLParser
 import json
 import re
 import sys
@@ -23,13 +23,35 @@ class CrosswalkFormatError(Exception):
     """The EEOC page no longer has the table this script reads."""
 
 
+class _TableRows(HTMLParser):
+    """Each table row's cell texts, in order (the standard library's HTML parser works by subclassing)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rows: list[list[str]] = []
+        self.cell: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self.rows.append([])
+        elif tag in ("td", "th"):
+            self.cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("td", "th") and self.cell is not None and self.rows:
+            self.rows[-1].append(" ".join("".join(self.cell).split()))
+            self.cell = None
+
+    def handle_data(self, data: str) -> None:
+        if self.cell is not None:
+            self.cell.append(data)
+
+
 def crosswalk(page: str) -> dict[str, str]:
-    rows = []
-    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
-        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
-                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
-        if len(cells) >= 5 and re.fullmatch(r"\d{4}", cells[0]):
-            rows.append((cells[0], cells[4].rstrip("#").strip()))
+    parser = _TableRows()
+    parser.feed(page)
+    parser.close()
+    rows = [(cells[0], cells[4].rstrip("#").strip()) for cells in parser.rows if len(cells) >= 5 and re.fullmatch(r"\d{4}", cells[0])]
     if len(rows) < 500:
         raise CrosswalkFormatError(f"found {len(rows)} OPM series rows, expected over 500")
     return dict(rows)

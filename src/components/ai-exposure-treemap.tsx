@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useCallback, useState } from "react";
+import { hierarchy, treemap, treemapSquarify } from "d3-hierarchy";
 import { titleCase } from "@/lib/format";
 import { ExposureTable } from "@/components/ai-exposure-table";
 
@@ -31,6 +32,13 @@ export interface EduExposure {
   group: string;
   employees: number;
   avg: number;
+}
+
+/** A node of the layout tree: the root, a job family, or one occupation (a leaf). */
+interface TreeDatum {
+  name: string;
+  children?: TreeDatum[];
+  occupation?: OccupationData;
 }
 
 interface Rect extends OccupationData {
@@ -147,122 +155,6 @@ function exposureCSS(score: number | null, alpha: number): string {
 }
 
 // ── Squarified treemap layout ──────────────────────────────────────────
-
-interface SquarifyItem {
-  value: number;
-  [key: string]: unknown;
-}
-
-function worstAspect(
-  row: SquarifyItem[],
-  rowSum: number,
-  side: number,
-  totalArea: number,
-  availableExtent: number
-): number {
-  const rowExtent = availableExtent * (rowSum / totalArea);
-  if (rowExtent === 0) return Infinity;
-  let worst = 0;
-  for (const item of row) {
-    const itemLen = side * (item.value / rowSum);
-    if (itemLen === 0) continue;
-    const aspect = Math.max(rowExtent / itemLen, itemLen / rowExtent);
-    if (aspect > worst) worst = aspect;
-  }
-  return worst;
-}
-
-function squarify<T extends SquarifyItem>(
-  items: T[],
-  x: number,
-  y: number,
-  w: number,
-  h: number
-): (T & { rx: number; ry: number; rw: number; rh: number })[] {
-  if (items.length === 0) return [];
-  if (items.length === 1) {
-    return [{ ...items[0], rx: x, ry: y, rw: w, rh: h }];
-  }
-
-  const total = items.reduce((s, d) => s + d.value, 0);
-  if (total === 0) return [];
-
-  const results: (T & { rx: number; ry: number; rw: number; rh: number })[] =
-    [];
-  let remaining = [...items];
-  let cx = x,
-    cy = y,
-    cw = w,
-    ch = h;
-
-  while (remaining.length > 0) {
-    const remTotal = remaining.reduce((s, d) => s + d.value, 0);
-    const vertical = cw >= ch;
-    const side = vertical ? ch : cw;
-
-    let row = [remaining[0]];
-    let rowSum = remaining[0].value;
-
-    for (let i = 1; i < remaining.length; i++) {
-      const candidate = [...row, remaining[i]];
-      const candidateSum = rowSum + remaining[i].value;
-      if (
-        worstAspect(
-          candidate,
-          candidateSum,
-          side,
-          remTotal,
-          vertical ? cw : ch
-        ) <
-        worstAspect(row, rowSum, side, remTotal, vertical ? cw : ch)
-      ) {
-        row = candidate;
-        rowSum = candidateSum;
-      } else {
-        break;
-      }
-    }
-
-    const rowFraction = rowSum / remTotal;
-    const rowThickness = vertical ? cw * rowFraction : ch * rowFraction;
-
-    let offset = 0;
-    for (const item of row) {
-      const itemFraction = item.value / rowSum;
-      const itemLength = side * itemFraction;
-      if (vertical) {
-        results.push({
-          ...item,
-          rx: cx,
-          ry: cy + offset,
-          rw: rowThickness,
-          rh: itemLength,
-        });
-      } else {
-        results.push({
-          ...item,
-          rx: cx + offset,
-          ry: cy,
-          rw: itemLength,
-          rh: rowThickness,
-        });
-      }
-      offset += itemLength;
-    }
-
-    if (vertical) {
-      cx += rowThickness;
-      cw -= rowThickness;
-    } else {
-      cy += rowThickness;
-      ch -= rowThickness;
-    }
-
-    remaining = remaining.slice(row.length);
-  }
-
-  return results;
-}
 
 // ── Helpers ────────────────────────────────────────────────────────────
 
@@ -633,6 +525,55 @@ const Stats = React.memo(function Stats({ data, ageExposure, eduExposure }: { da
 const LENS_RADIUS = 120;
 const LENS_ZOOM = 3;
 
+/** The hovered or tapped occupation's details, shown in the floating tooltip. */
+function TooltipBody({ d }: { d: Rect }): React.JSX.Element {
+  const rows: [string, string][] = [
+    ["Series code", d.series_code],
+    ["Employees", d.employees.toLocaleString()],
+    ["Avg pay", formatPay(d.avg_pay)],
+    ["Education", d.top_education || "\u2014"],
+    ["Group", titleCase(d.category.replace(/ GROUP$| FAMILY$/, ""))],
+    ["STEM", d.stem ? "Yes" : "No"],
+    ...(d.claude_usage != null ? ([["Tasks seeing Claude use", `${Math.round(d.claude_usage * 100)}%`]] as [string, string][]) : []),
+    ...(d.robot_exposure != null ? ([["Robot exposure", `${d.robot_exposure.toFixed(2)} / 3`]] as [string, string][]) : []),
+  ];
+  return (
+    <>
+      <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 6, color: "#fff" }}>{titleCase(d.title)}</div>
+      {d.exposure != null && (
+        <div style={{ fontSize: 12, marginBottom: 8 }}>
+          <span style={{ color: exposureCSS(d.exposure, 1), fontWeight: 600 }}>AI Exposure: {d.exposure}/10</span>
+          <div style={{ marginTop: 3, height: 4, background: "rgba(255,255,255,0.08)", borderRadius: 2 }}>
+            <div style={{ height: "100%", width: `${d.exposure * 10}%`, background: exposureCSS(d.exposure, 1), borderRadius: 2 }} />
+          </div>
+        </div>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: "auto auto", gap: "2px 12px", fontSize: 12 }}>
+        {rows.map(([k, v]) => (
+          <React.Fragment key={k}>
+            <span style={{ color: "#888894" }}>{k}</span>
+            <span style={{ textAlign: "right" }}>{v}</span>
+          </React.Fragment>
+        ))}
+      </div>
+      {d.soc && (
+        <div style={{ fontSize: 10, color: "#666672", marginTop: 4 }}>
+          Anthropic Economic Index, via SOC {d.soc}
+          {d.soc_title ? ` (${d.soc_title})` : ""}
+        </div>
+      )}
+      {d.exposure_rationale && (
+        <div style={{ fontSize: 11, color: "#888894", marginTop: 8, lineHeight: 1.4, borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 8 }}>
+          {d.exposure_rationale}
+        </div>
+      )}
+      {window.matchMedia("(hover: none)").matches && (
+        <div style={{ fontSize: 11, color: "#e0e0e8", marginTop: 8 }}>Tap again to see these employees</div>
+      )}
+    </>
+  );
+}
+
 export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: OccupationData[]; ageExposure: AgeExposure[]; eduExposure: EduExposure[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -642,6 +583,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
   const hoveredRef = useRef<Rect | null>(null);
   const tappedRef = useRef<Rect | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const [tip, setTip] = useState<Rect | null>(null);
   const mouseRef = useRef<{ x: number; y: number } | null>(null);
   const [magnifierOn, setMagnifierOn] = useState(false);
   const magnifierRef = useRef(false);
@@ -687,47 +629,37 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
     const tw = w - MARGIN * 2;
     const th = h - MARGIN * 2;
 
-    const byCategory: Record<string, OccupationData[]> = {};
+    // Two levels, as d3-hierarchy lays them out: job families fill the area, their occupations fill each family,
+    // GAP inside a family's edge.
+    const byCategory = new Map<string, OccupationData[]>();
     for (const d of data) {
       const key = getBroadCategory(d.category_code);
-      if (!byCategory[key]) byCategory[key] = [];
-      byCategory[key].push(d);
+      byCategory.set(key, [...(byCategory.get(key) ?? []), d]);
     }
+    const root = hierarchy<TreeDatum>({
+      name: "all",
+      children: [...byCategory].map(([cat, items]) => ({ name: cat, children: items.map((o) => ({ name: o.series_code, occupation: o })) })),
+    })
+      .sum((d) => d.occupation?.employees ?? 0)
+      .sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
+    const laidOut = treemap<TreeDatum>()
+      .size([tw, th])
+      .tile(treemapSquarify.ratio(1))
+      .paddingOuter((node) => (node.depth === 1 ? GAP : 0))(root);
 
-    const categories = Object.keys(byCategory)
-      .map((cat) => ({
-        cat,
-        items: byCategory[cat].sort((a, b) => b.employees - a.employees),
-        value: byCategory[cat].reduce((s, d) => s + d.employees, 0),
-      }))
-      .sort((a, b) => b.value - a.value);
-
-    const catRects = squarify(categories, tx, ty, tw, th);
-
-    const rects: Rect[] = [];
-    const catRectsList: { name: string; employees: number; rx: number; ry: number; rw: number; rh: number }[] = [];
-    for (const cr of catRects) {
-      catRectsList.push({
-        name: cr.cat,
-        employees: cr.value,
-        rx: cr.rx,
-        ry: cr.ry,
-        rw: cr.rw,
-        rh: cr.rh,
-      });
-      const innerGap = GAP;
-      const items = cr.items.map((d) => ({ ...d, value: d.employees }));
-      const innerRects = squarify(
-        items,
-        cr.rx + innerGap,
-        cr.ry + innerGap,
-        cr.rw - innerGap * 2,
-        cr.rh - innerGap * 2
-      );
-      for (const ir of innerRects) {
-        rects.push(ir as Rect);
-      }
-    }
+    const catRectsList = (laidOut.children ?? []).map((c) => ({
+      name: c.data.name,
+      employees: c.value ?? 0,
+      rx: tx + c.x0,
+      ry: ty + c.y0,
+      rw: c.x1 - c.x0,
+      rh: c.y1 - c.y0,
+    }));
+    const rects: Rect[] = laidOut.leaves().flatMap((leaf) =>
+      leaf.data.occupation
+        ? [{ ...leaf.data.occupation, value: leaf.value ?? 0, rx: tx + leaf.x0, ry: ty + leaf.y0, rw: leaf.x1 - leaf.x0, rh: leaf.y1 - leaf.y0 }]
+        : []
+    );
 
     rectsRef.current = rects;
     catRectsRef.current = catRectsList;
@@ -964,30 +896,7 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
       const tt = tooltipRef.current;
       if (!tt) return;
 
-      const scoreBar =
-        d.exposure != null
-          ? `<span style="color:${exposureCSS(d.exposure, 1)};font-weight:600;">AI Exposure: ${d.exposure}/10</span>
-         <div style="margin-top:3px;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;">
-         <div style="height:100%;width:${d.exposure * 10}%;background:${exposureCSS(d.exposure, 1)};border-radius:2px;"></div></div>`
-          : "";
-
-      tt.innerHTML = `
-      <div style="font-weight:600;font-size:14px;margin-bottom:6px;color:#fff;">${titleCase(d.title)}</div>
-      <div style="font-size:12px;margin-bottom:8px;">${scoreBar}</div>
-      <div style="display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:12px;">
-        <span style="color:#888894;">Series code</span><span style="text-align:right;">${d.series_code}</span>
-        <span style="color:#888894;">Employees</span><span style="text-align:right;">${d.employees.toLocaleString()}</span>
-        <span style="color:#888894;">Avg pay</span><span style="text-align:right;">${formatPay(d.avg_pay)}</span>
-        <span style="color:#888894;">Education</span><span style="text-align:right;">${d.top_education || "\u2014"}</span>
-        <span style="color:#888894;">Group</span><span style="text-align:right;">${titleCase(d.category.replace(/ GROUP$| FAMILY$/, ""))}</span>
-        <span style="color:#888894;">STEM</span><span style="text-align:right;">${d.stem ? "Yes" : "No"}</span>
-        ${d.claude_usage != null ? `<span style="color:#888894;">Tasks seeing Claude use</span><span style="text-align:right;">${Math.round(d.claude_usage * 100)}%</span>` : ""}
-        ${d.robot_exposure != null ? `<span style="color:#888894;">Robot exposure</span><span style="text-align:right;">${d.robot_exposure.toFixed(2)} / 3</span>` : ""}
-      </div>
-      ${d.soc ? `<div style="font-size:10px;color:#666672;margin-top:4px;">Anthropic Economic Index, via SOC ${d.soc}${d.soc_title ? ` (${d.soc_title})` : ""}</div>` : ""}
-      ${d.exposure_rationale ? `<div style="font-size:11px;color:#888894;margin-top:8px;line-height:1.4;border-top:1px solid rgba(255,255,255,0.06);padding-top:8px;">${d.exposure_rationale}</div>` : ""}
-      ${window.matchMedia("(hover: none)").matches ? `<div style="font-size:11px;color:#e0e0e8;margin-top:8px;">Tap again to see these employees</div>` : ""}
-    `;
+      setTip(d);
 
       const pad = 16;
       let tx = mx + pad;
@@ -1159,7 +1068,9 @@ export function OccupationTreemap({ data, ageExposure, eduExposure }: { data: Oc
       <div
         ref={tooltipRef}
         className="pointer-events-none fixed z-50 max-w-[340px] rounded-lg border border-white/[0.12] bg-[#12121a] px-4 py-3 text-[13px] leading-relaxed text-[#e0e0e8] opacity-0 shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-opacity duration-100"
-      />
+      >
+        {tip && <TooltipBody d={tip} />}
+      </div>
     </div>
     <ExposureTable data={data} />
     </>
