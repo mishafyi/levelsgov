@@ -8,6 +8,7 @@ const MARKDOWN_REWRITES = [
   { source: "/ai-exposure\\.md", destination: "/api/md/ai-exposure" },
   { source: "/pay\\.md", destination: "/api/md/pay" },
   { source: "/pay/:grade(gs-\\d{1,2})\\.md", destination: "/api/md/pay/:grade" },
+  { source: "/pay/2027\\.md", destination: "/api/md/pay/2027" },
   { source: "/pay/federal-vs-private\\.md", destination: "/api/md/pay/federal-vs-private" },
   { source: "/stories/:slug([^/.]+)\\.md", destination: "/api/md/stories/:slug" },
   { source: "/stories\\.md", destination: "/api/md/stories" },

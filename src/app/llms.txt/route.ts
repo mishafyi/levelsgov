@@ -3,6 +3,7 @@ import { STORIES } from "@/lib/stories";
 import { INDEX_COPY } from "@/lib/profile-text";
 import { PROFILE_KINDS, getProfileList } from "@/lib/profiles";
 import { titleCase } from "@/lib/format";
+import { PAY_2027 } from "@/lib/pay-2027";
 
 export const revalidate = 86400;
 
@@ -23,6 +24,7 @@ export async function GET(): Promise<Response> {
     `- [Federal vs private pay, job by job](${SITE}/pay/federal-vs-private.md): each federal job's median pay beside BLS's private-sector median for the matching occupation`,
     ...STORIES.map((s) => `- [${s.title}](${SITE}/stories/${s.slug}.md): ${s.description}`),
     `- [2026 GS pay by grade, step and locality](${SITE}/pay.md): every grade's official pay in all 58 locality areas, beside what people at that grade are actually paid; GS-1 to GS-15 at ${SITE}/pay/gs-1.md to ${SITE}/pay/gs-15.md`,
+    `- [2027 GS pay and the federal pay raise](${SITE}/pay/2027.md): ${PAY_2027.description}`,
     "",
     ...PROFILE_KINDS.flatMap((k, i) => [
       `## ${k === "jobs" ? "Jobs" : k === "agencies" ? "Agencies" : "States"}`,

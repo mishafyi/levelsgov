@@ -5,6 +5,7 @@ import { formatNumber, formatPay, titleCase } from "@/lib/format";
 import { profileSlug, type Breakdown, type GradeProfile, type Profile, type ProfileKind, type ProfileListItem } from "@/lib/profiles";
 import { gradeFaq, gradeHeading, gradeSummary, locality } from "@/lib/grade-text";
 import { GRADES, GS, localitiesByPay } from "@/lib/gs-pay";
+import { OTHER_NUMBERS, PAY_2027, PAY_2027_FAQ, PLAN_SUMMARY, SOURCES, payOrderStatus, type PayOrder } from "@/lib/pay-2027";
 import { aiExposureText, anthropic, privatePayText, profileFaq, profileHeading, profileSummary, scores } from "@/lib/profile-text";
 import { gapWords, privatePaySource, type PayComparison } from "@/lib/private-pay";
 import { STORIES, type Story, type StoryBlock } from "@/lib/stories";
@@ -159,25 +160,52 @@ export function aiExposureMarkdown(jobs: ProfileListItem[], asOf: string): strin
   ].join("\n");
 }
 
-export function payIndexMarkdown(): string {
+function gradeRangeTable(): string {
   const rest = locality("RUS");
   const dc = locality("DCB");
+  return markdownTable(
+    [
+      ["Grade", "Rest of U.S.", "Washington, DC"],
+      ...GRADES.map((g) => [
+        `[GS-${g}](${SITE}/pay/gs-${g}.md)`,
+        `${formatPay(rest.rates[g][0])} to ${formatPay(rest.rates[g][9])}`,
+        `${formatPay(dc.rates[g][0])} to ${formatPay(dc.rates[g][9])}`,
+      ]),
+    ],
+    { align: ["l", "r", "r"] }
+  );
+}
+
+export function pay2027Markdown(order: PayOrder | null, now: Date): string {
+  return [
+    `# ${PAY_2027.heading}`,
+    "",
+    `${PLAN_SUMMARY} ${payOrderStatus(order, now)}${order ? ` ${order.html_url}` : ""}`,
+    "",
+    "## Every grade in 2027, as planned",
+    "",
+    gradeRangeTable(),
+    "",
+    "## Why you see different numbers",
+    "",
+    ...OTHER_NUMBERS.map((n) => `- ${n.number}: ${n.what}`),
+    "",
+    ...section("Questions", PAY_2027_FAQ.flatMap((x) => [`**${x.q}** ${x.a}`, ""])),
+    `Sources: ${SOURCES.map((s) => `[${s.name}](${s.url})`).join("; ")}. Page: ${SITE}/pay/2027`,
+    "",
+    "---",
+    FOOTER,
+    "",
+  ].join("\n");
+}
+
+export function payIndexMarkdown(): string {
   return [
     `# ${GS.year} GS pay: every grade`,
     "",
     `General Schedule pay for ${GS.year}: the base table plus locality pay in ${GS.localities.length} areas, from OPM's salary tables (${GS.source}). The calculator is at ${SITE}/pay.`,
     "",
-    markdownTable(
-      [
-        ["Grade", "Rest of U.S.", "Washington, DC"],
-        ...GRADES.map((g) => [
-          `[GS-${g}](${SITE}/pay/gs-${g}.md)`,
-          `${formatPay(rest.rates[g][0])} to ${formatPay(rest.rates[g][9])}`,
-          `${formatPay(dc.rates[g][0])} to ${formatPay(dc.rates[g][9])}`,
-        ]),
-      ],
-      { align: ["l", "r", "r"] }
-    ),
+    gradeRangeTable(),
     "",
     "---",
     FOOTER,

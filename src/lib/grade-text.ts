@@ -43,6 +43,7 @@ export function gradeFaq(grade: string, actual: GradeProfile | null, asOf: strin
       q: `What is GS-${grade} step 1 pay in Washington, DC?`,
       a: `${formatPay(dc.rates[grade][0])} a year in ${GS.year}, including ${dc.localityPct}% locality pay.`,
     },
+    { q: `How much will a GS-${grade} make in ${GS.year + 1}?`, a: `If the planned pay freeze holds, the same: ${formatPay(rest.rates[grade][0])} to ${formatPay(rest.rates[grade][9])} in the Rest of U.S. locality.` },
     ...(actual
       ? [
           {

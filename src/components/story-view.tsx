@@ -1,18 +1,10 @@
-import Link from "next/link";
 import type { Article } from "schema-dts";
 import { PayBarList, RankedCountBarList } from "@/components/bar-lists";
 import { EmbedDialog } from "@/components/embed-dialog";
-import { JsonLd, breadcrumbData } from "@/components/json-ld";
+import { JsonLd } from "@/components/json-ld";
 import { MonthlyFlowChart } from "@/components/monthly-flow-chart";
+import { PageTrail } from "@/components/page-trail";
 import { ShareLinks } from "@/components/share-links";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatNumber, formatSnapshotDate } from "@/lib/format";
@@ -112,26 +104,7 @@ export function StoryView({ story, asOf }: { story: Story; asOf: string }): Reac
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <JsonLd<Article> data={{ "@context": "https://schema.org", ...article }} />
-      <JsonLd data={breadcrumbData([["Home", ""], ["Stories", "/stories"], [story.title, `/stories/${story.slug}`]])} />
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/">Home</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/stories">Stories</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{story.title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTrail section={["Stories", "/stories"]} page={[story.title, `/stories/${story.slug}`]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{story.title}</h1>
       <div className="mt-6 flex flex-col gap-8">
         {story.blocks.map((b, i) => (

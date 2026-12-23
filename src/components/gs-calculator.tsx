@@ -11,7 +11,8 @@ import { GRADES, GS, hourly } from "@/lib/gs-pay";
 const STEPS = Array.from({ length: 10 }, (_, i) => String(i + 1));
 const LOCALITY_OPTIONS = GS.localities.map((l) => ({ value: l.code, label: l.name }));
 
-export function GsCalculator(): React.JSX.Element {
+/** Pay for a grade, step and area at the current rates; `period` names the year they're shown for. */
+export function GsCalculator({ period }: { period: string }): React.JSX.Element {
   const [locality, setLocality] = useState("RUS");
   const [grade, setGrade] = useState("12");
   const [step, setStep] = useState("1");
@@ -63,7 +64,7 @@ export function GsCalculator(): React.JSX.Element {
       <Card className="gap-2">
         <CardHeader>
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            GS-{grade}, step {step}, {area.name}, {GS.year}
+            GS-{grade}, step {step}, {area.name}, {period}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-1">

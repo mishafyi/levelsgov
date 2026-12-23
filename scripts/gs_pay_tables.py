@@ -1,10 +1,10 @@
-"""Builds src/data/gs-2026.json from OPM's 2026 General Schedule salary tables (XML): the base table and every
+"""Builds src/data/gs-<year>.json from OPM's General Schedule salary tables for a year (XML): the base table and every
 locality's annual table, grade by step, with each area's name and locality payment.
 
-Sources: https://www.opm.gov/policy-data-oversight/pay-leave/salaries-wages/2026/general-schedule/ (the list of
-tables) and each table's XML under .../salary-tables/xml/2026/<code>.xml.
+Sources: https://www.opm.gov/policy-data-oversight/pay-leave/salaries-wages/<year>/general-schedule/ (the list of
+tables) and each table's XML under .../salary-tables/xml/<year>/<code>.xml.
 
-Usage: python3 scripts/gs_pay_tables.py <out.json>
+Usage: python3 scripts/gs_pay_tables.py <year> <out.json>
 """
 
 import json
@@ -17,8 +17,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 OPM = "https://www.opm.gov"
-INDEX = f"{OPM}/policy-data-oversight/pay-leave/salaries-wages/2026/general-schedule/"
-XML = f"{OPM}/policy-data-oversight/pay-leave/salaries-wages/salary-tables/xml/2026/{{code}}.xml"
+INDEX = f"{OPM}/policy-data-oversight/pay-leave/salaries-wages/{{year}}/general-schedule/"
+XML = f"{OPM}/policy-data-oversight/pay-leave/salaries-wages/salary-tables/xml/{{year}}/{{code}}.xml"
 NS = {"p": "http://schemas.datacontract.org/2004/07/PayTables.Business"}
 RETRIES = 4
 
@@ -46,9 +46,9 @@ def fetch(url: str) -> bytes:
     raise AssertionError("unreachable")
 
 
-def table(code: str) -> dict:
+def table(year: int, code: str) -> dict:
     """One salary table: its description's area name and locality payment, and grade -> ten annual step rates."""
-    url = XML.format(code=code)
+    url = XML.format(year=year, code=code)
     root = ET.fromstring(fetch(url))
     description = root.findtext("p:Description", default="", namespaces=NS)
     area = re.search(r"For the Locality Pay Area of (.+)|^(State of .+)$", description, re.M)
@@ -70,18 +70,19 @@ def table(code: str) -> dict:
     }
 
 
-def main(out: Path) -> None:
-    index = fetch(INDEX).decode("utf-8", errors="replace")
-    codes = sorted(set(re.findall(r"salary-tables/xml/2026/([A-Z]+)\.xml", index)) - {"GS"})
+def main(year: int, out: Path) -> None:
+    source = INDEX.format(year=year)
+    index = fetch(source).decode("utf-8", errors="replace")
+    codes = sorted(set(re.findall(rf"salary-tables/xml/{year}/([A-Z]+)\.xml", index)) - {"GS"})
     if len(codes) < 40:
-        raise SalaryTableFormatError(f"{INDEX}: found {len(codes)} locality tables, expected over 40")
-    result = {"year": 2026, "source": INDEX, "base": table("GS")["rates"], "localities": []}
+        raise SalaryTableFormatError(f"{source}: found {len(codes)} locality tables, expected over 40")
+    result = {"year": year, "source": source, "base": table(year, "GS")["rates"], "localities": []}
     for code in codes:
         time.sleep(1)  # one request a second: OPM's site, not an API
-        result["localities"].append(table(code))
+        result["localities"].append(table(year, code))
     out.write_text(json.dumps(result, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(result['localities'])} localities -> {out}")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(int(sys.argv[1]), Path(sys.argv[2]))

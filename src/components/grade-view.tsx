@@ -1,15 +1,6 @@
 import Link from "next/link";
-import type { FAQPage, WithContext } from "schema-dts";
-import { JsonLd, breadcrumbData } from "@/components/json-ld";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PageTrail } from "@/components/page-trail";
+import { Questions } from "@/components/questions";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmployeeBarList } from "@/components/bar-lists";
 import { formatPay, titleCase } from "@/lib/format";
@@ -24,41 +15,19 @@ function items(kind: ProfileKind, rows: Breakdown[]): { id: string; label: strin
 }
 
 export function GradeView({ grade, actual, asOf }: { grade: string; actual: GradeProfile | null; asOf: string }): React.JSX.Element {
-  const questions = gradeFaq(grade, actual, asOf);
   const columns = COLUMNS.map(locality);
-  const jsonLd: WithContext<FAQPage> = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
-  };
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <JsonLd<FAQPage> data={jsonLd} />
-      <JsonLd data={breadcrumbData([["Home", ""], ["Pay", "/pay"], [`GS-${grade}`, `/pay/gs-${grade}`]])} />
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/">Home</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/pay">Pay</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>GS-{grade}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTrail section={["Pay", "/pay"]} page={[`GS-${grade}`, `/pay/gs-${grade}`]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{gradeHeading(grade)}</h1>
       <p className="mt-3 max-w-3xl text-muted-foreground">{gradeSummary(grade, actual, asOf)}</p>
       <p className="mt-2 text-sm">
         <Link href="/pay" className="underline">
           Work out any grade, step and area with the calculator
+        </Link>{" "}
+        ·{" "}
+        <Link href="/pay/2027" className="underline">
+          What&apos;s planned for 2027
         </Link>
       </p>
 
@@ -125,17 +94,7 @@ export function GradeView({ grade, actual, asOf }: { grade: string; actual: Grad
         </TableBody>
       </Table>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Questions</h2>
-        <Accordion type="single" collapsible className="mt-2">
-          {questions.map((x) => (
-            <AccordionItem key={x.q} value={x.q}>
-              <AccordionTrigger>{x.q}</AccordionTrigger>
-              <AccordionContent>{x.a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
+      <Questions items={gradeFaq(grade, actual, asOf)} />
       <p className="mt-6 text-xs text-muted-foreground">
         Sources: OPM&apos;s {GS.year} General Schedule salary tables (
         <a className="underline" href={GS.source}>

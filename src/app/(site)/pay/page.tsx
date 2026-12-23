@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GradeTable } from "@/components/grade-table";
 import { GsCalculator } from "@/components/gs-calculator";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { formatPay } from "@/lib/format";
-import { locality } from "@/lib/grade-text";
-import { GRADES, GS } from "@/lib/gs-pay";
+import { GS } from "@/lib/gs-pay";
 
 export const metadata: Metadata = {
   title: `${GS.year} GS pay calculator: salary by grade, step and locality`,
@@ -13,8 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function PayPage(): React.JSX.Element {
-  const rest = locality("RUS");
-  const dc = locality("DCB");
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{GS.year} GS pay calculator</h1>
@@ -26,36 +22,16 @@ export default function PayPage(): React.JSX.Element {
         </Link>
         , job by job.
       </p>
+      <p className="mt-2 text-sm">
+        <Link href="/pay/2027" className="underline">
+          2027 GS pay: what&apos;s planned and what isn&apos;t final
+        </Link>
+      </p>
       <div className="mt-6">
-        <GsCalculator />
+        <GsCalculator period={String(GS.year)} />
       </div>
       <h2 className="mt-10 text-xl font-semibold">Every grade</h2>
-      <Table className="mt-2">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Grade</TableHead>
-            <TableHead className="text-right">Rest of U.S.</TableHead>
-            <TableHead className="text-right">Washington, DC</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {GRADES.map((g) => (
-            <TableRow key={g}>
-              <TableCell>
-                <Link href={`/pay/gs-${g}`} className="font-medium hover:underline">
-                  GS-{g}
-                </Link>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatPay(rest.rates[g][0])}–{formatPay(rest.rates[g][9])}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatPay(dc.rates[g][0])}–{formatPay(dc.rates[g][9])}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+      <GradeTable />
     </div>
   );
 }

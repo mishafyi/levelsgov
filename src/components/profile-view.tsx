@@ -1,17 +1,10 @@
 import Link from "next/link";
-import type { Dataset, FAQPage, WithContext } from "schema-dts";
-import { JsonLd, breadcrumbData } from "@/components/json-ld";
+import type { Dataset, WithContext } from "schema-dts";
+import { JsonLd } from "@/components/json-ld";
+import { PageTrail } from "@/components/page-trail";
+import { Questions } from "@/components/questions";
 import { SITE } from "@/lib/markdown";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { EmployeeBarList, PayBarList } from "@/components/bar-lists";
 import { EmbedDialog } from "@/components/embed-dialog";
@@ -46,15 +39,9 @@ function linkedItems(kind: ProfileKind, rows: Breakdown[]): { id: string; label:
 export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: string }): React.JSX.Element {
   const title = titleCase(p.name);
   const label = KIND_LABEL[p.kind];
-  const questions = profileFaq(p, asOf);
   const aiText = aiExposureText(p);
   const vsPrivate = privatePayText(p);
   const zgt = p.kind === "jobs" && ZGT_GROUPS.includes(p.code.slice(0, 2));
-  const jsonLd: WithContext<FAQPage> = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
-  };
 
   const month = (yyyymm: string): string => `${yyyymm.slice(0, 4)}-${yyyymm.slice(4, 6)}`;
   // For Google Dataset Search: the page's figures as a dataset, with its CSV and Markdown as downloads.
@@ -80,28 +67,8 @@ export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: stri
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <JsonLd<FAQPage> data={jsonLd} />
       <JsonLd<Dataset> data={dataset} />
-      <JsonLd data={breadcrumbData([["Home", ""], [label.index, `/${p.kind}`], [title, `/${p.kind}/${p.slug}`]])} />
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/">Home</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href={`/${p.kind}`}>{label.index}</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageTrail section={[label.index, `/${p.kind}`]} page={[title, `/${p.kind}/${p.slug}`]} />
 
       <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{profileHeading(p)}</h1>
       <p className="mt-3 max-w-3xl text-muted-foreground">
@@ -162,17 +129,7 @@ export function ProfileView({ profile: p, asOf }: { profile: Profile; asOf: stri
         </section>
       )}
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Questions</h2>
-        <Accordion type="single" collapsible className="mt-2">
-          {questions.map((x) => (
-            <AccordionItem key={x.q} value={x.q}>
-              <AccordionTrigger>{x.q}</AccordionTrigger>
-              <AccordionContent>{x.a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
+      <Questions items={profileFaq(p, asOf)} />
 
       <div className="mt-8 flex flex-wrap gap-2">
         <Button asChild variant="outline">
